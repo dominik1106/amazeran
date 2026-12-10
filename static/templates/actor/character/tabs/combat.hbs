@@ -16,4 +16,10 @@
     value=system.hp.max
     name="system.hp.max"
   }}
+  {{#if system.hp.bloodied}}
+  <p class="condition bloodied">
+    <i class="fa-solid fa-droplet" inert></i>
+    {{localize "AMAZERAN.Character.Sheet.Conditions.bloodied"}}
+  </p>
+  {{/if}}
 </section>

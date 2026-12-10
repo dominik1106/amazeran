@@ -1,11 +1,21 @@
-<section
-  class="tab standard-form {{tab.cssClass}}"
-  data-group="primary"
-  data-tab="attributes"
->
-  {{formGroup
-    systemFields.greeting
-    value=system.greeting
-    name="system.greeting"
-  }}
+<section class="tab standard-form {{tab.cssClass}}" data-group="primary" data-tab="attributes">
+  <fieldset class="attributes">
+    <legend>{{localize systemFields.attributes.label}}</legend>
+    {{#each attributes as |attr|}}
+    {{!-- {{formGroup attr.field value=attr.value name=attr.name localize=true}} --}}
+    <div class="attribute" data-attribute="{{attr.key}}">
+      <label>{{localize attr.abbr}}</label>
+      {{formInput attr.field value=attr.value name=attr.name}}
+    </div>
+    {{/each}}
+  </fieldset>
+  <fieldset class="derived">
+    <legend>{{localize "AMAZERAN.Character.Derived.label"}}</legend>
+    <div class="form-group">
+      <label>{{localize "AMAZERAN.Character.Derived.woundThreshold"}}</label>
+      <div class="form-fields">
+        <input type="number" value="{{system.derived.woundThreshold}}" disabled>
+      </div>
+    </div>
+  </fieldset>
 </section>

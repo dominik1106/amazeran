@@ -29,4 +29,42 @@
       cursor: pointer;
     }
   }
+
+  .attributes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+  }
+
+  /* Label stacked above its input. */
+  .attribute {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  /* Foundry's core CSS hides number spinners; restore them for attributes. */
+  .attributes input[type='number'] {
+    /* appearance: auto; */
+    width: calc(2ch + 2rem);
+    text-align: center;
+
+    /* &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      appearance: auto;
+    } */
+  }
+
+  .condition.bloodied {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.5rem 0 0;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    color: var(--color-level-error, #c00);
+    background: color-mix(in srgb, currentColor 12%, transparent);
+    font-weight: bold;
+  }
 }

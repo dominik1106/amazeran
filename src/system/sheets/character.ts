@@ -1,4 +1,5 @@
 import type { DeepPartial } from 'fvtt-types/utils';
+import { prepareAttributes } from './attributes';
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -56,6 +57,10 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       tabs: this._prepareTabs('primary'),
       system: this.actor.system,
       systemFields: this.actor.system.schema.fields,
+      attributes: prepareAttributes(
+        this.actor.system.schema.fields.attributes.fields,
+        this.actor.system.attributes,
+      ),
     };
   }
 

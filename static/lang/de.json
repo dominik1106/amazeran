@@ -5,8 +5,45 @@
     }
   },
   "AMAZERAN": {
+    "Attribute": {
+      "MU": {
+        "label": "Mut",
+        "abbr": "MU"
+      },
+      "KL": {
+        "label": "Klugheit",
+        "abbr": "KL"
+      },
+      "IN": {
+        "label": "Intuition",
+        "abbr": "IN"
+      },
+      "CH": {
+        "label": "Charisma",
+        "abbr": "CH"
+      },
+      "FF": {
+        "label": "Fingerfertigkeit",
+        "abbr": "FF"
+      },
+      "GE": {
+        "label": "Gewandtheit",
+        "abbr": "GE"
+      },
+      "KO": {
+        "label": "Konstitution",
+        "abbr": "KO"
+      },
+      "KK": {
+        "label": "Körperkraft",
+        "abbr": "KK"
+      }
+    },
     "Character": {
       "FIELDS": {
+        "attributes": {
+          "label": "Attribute"
+        },
         "greeting": {
           "label": "Begrüßung"
         },
@@ -24,6 +61,10 @@
           "label": "Notizen"
         }
       },
+      "Derived": {
+        "label": "Abgeleitete Werte",
+        "woundThreshold": "Wundschwelle"
+      },
       "Sheet": {
         "Tabs": {
           "attributes": "Attribute",
@@ -32,6 +73,9 @@
           "combat": "Kampf",
           "inventory": "Inventar",
           "notes": "Notizen"
+        },
+        "Conditions": {
+          "bloodied": "Angeschlagen"
         }
       }
     }
