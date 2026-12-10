@@ -1,3 +1,4 @@
+import type { AttributeKey } from '../config/attributes';
 import { makeAttributesField } from './fields/attributes';
 
 const { HTMLField, NumberField, SchemaField, StringField } =
@@ -5,6 +6,18 @@ const { HTMLField, NumberField, SchemaField, StringField } =
 
 type CharacterInitialized =
   foundry.data.fields.SchemaField.InitializedData<CharacterSchema>;
+
+type DerivedTalent = { itemId: string; name: string };
+type DerivedSkill = {
+  itemId: string;
+  name: string;
+  check: [AttributeKey, AttributeKey, AttributeKey];
+  talents: DerivedTalent[];
+  base: number,
+  fw: number,
+  pw: number,
+  pwt: number
+};
 
 type CharacterDerivedData = {
   derived: {
@@ -18,6 +31,8 @@ type CharacterDerivedData = {
   hp: CharacterInitialized['hp'] & {
     bloodied: boolean;
   };
+  skills: DerivedSkill[];
+  orphanedTalents: DerivedTalent[];
 };
 
 const defineSchema = () => ({
@@ -70,5 +85,32 @@ export class CharacterDataModel extends foundry.abstract.TypeDataModel<
     };
 
     this.hp.bloodied = this.hp.value <= Math.floor(this.hp.max / 2);
+
+    const { skill: skills, talent: talents } = this.parent.itemTypes;
+    this.skills = skills.map((skill) => {
+      const { first, second, third } = skill.system.check;
+      const { fw } = skill.system;
+
+      const base = Math.round(
+        (attributes[first] + attributes[second] + attributes[third]) / 3,
+      );
+      return {
+        itemId: skill.id,
+        name: skill.name,
+        check: [first, second, third],
+        talents: talents
+          .filter((t) => t.system.skill === skill.name)
+          .map((t) => ({ itemId: t.id, name: t.name })),
+        base,
+        fw,
+        pw: base + Math.round(fw / 2),
+        pwt: base + fw
+      };
+    });
+
+    const skillNames = new Set(skills.map((s) => s.name));
+    this.orphanedTalents = talents
+      .filter((t) => !skillNames.has(t.system.skill))
+      .map((t) => ({ itemId: t.id, name: t.name }));
   }
 }

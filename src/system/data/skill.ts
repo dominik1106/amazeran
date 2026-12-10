@@ -1,13 +1,19 @@
 import { makeAttributeChoiceField } from './fields/attributes';
 
-const { HTMLField, NumberField, SchemaField, StringField } =
-  foundry.data.fields;
+const { NumberField, SchemaField } = foundry.data.fields;
 
 const defineSchema = () => ({
   check: new SchemaField({
     first: makeAttributeChoiceField('CH'),
     second: makeAttributeChoiceField('CH'),
     third: makeAttributeChoiceField('CH'),
+  }),
+  fw: new NumberField({
+    required: true,
+    nullable: false,
+    integer: true,
+    initial: 0,
+    min: 0,
   }),
 });
 
