@@ -1,0 +1,25 @@
+<div class="standard-form">
+  {{formGroup fields.name value=document.name localize=true}}
+
+  <fieldset>
+    <legend>{{localize systemFields.check.label}}</legend>
+    {{formGroup
+      systemFields.check.fields.first
+      value=system.check.first
+      name="system.check.first"
+      localize=true
+    }}
+    {{formGroup
+      systemFields.check.fields.second
+      value=system.check.second
+      name="system.check.second"
+      localize=true
+    }}
+    {{formGroup
+      systemFields.check.fields.third
+      value=system.check.third
+      name="system.check.third"
+      localize=true
+    }}
+  </fieldset>
+</div>

@@ -2,9 +2,28 @@
   "TYPES": {
     "Actor": {
       "character": "Charakter"
+    },
+    "Item": {
+      "skill": "Fertigkeit",
+      "talent": "Talent"
     }
   },
   "AMAZERAN": {
+    "Skill": {
+      "FIELDS": {
+        "check": {
+          "label": "Probe",
+          "first": { "label": "Erste Eigenschaft" },
+          "second": { "label": "Zweite Eigenschaft" },
+          "third": { "label": "Dritte Eigenschaft" }
+        }
+      }
+    },
+    "Talent": {
+      "FIELDS": {
+        "skill": { "label": "Fertigkeit" }
+      }
+    },
     "Attribute": {
       "MU": {
         "label": "Mut",

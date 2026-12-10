@@ -4,7 +4,7 @@ import {
   type AttributeKey,
 } from '../../config/attributes';
 
-const { NumberField, SchemaField } = foundry.data.fields;
+const { NumberField, SchemaField, StringField } = foundry.data.fields;
 
 const makeAttributeField = (key: AttributeKey) =>
   new NumberField({
@@ -23,3 +23,17 @@ export const makeAttributesField = () =>
   );
 
 export type AttributesField = ReturnType<typeof makeAttributesField>;
+
+const attributeChoices = () =>
+  Object.fromEntries(
+    Object.entries(ATTRIBUTES).map(([key, { abbr }]) => [key, abbr]),
+  ) as Record<AttributeKey, string>;
+
+export const makeAttributeChoiceField = (initial: AttributeKey) =>
+  new StringField({
+    required: true,
+    nullable: false,
+    blank: false,
+    initial,
+    choices: attributeChoices,
+  });

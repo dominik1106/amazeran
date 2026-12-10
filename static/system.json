@@ -27,6 +27,7 @@
   "esmodules": ["amazeran.js"],
   "styles": ["styles/amazeran.css"],
   "documentTypes": {
-    "Actor": { "character": {} }
+    "Actor": { "character": {} },
+    "Item": { "skill": {}, "talent": {} }
   }
 }
