@@ -1,0 +1,39 @@
+{
+  "TYPES": {
+    "Actor": {
+      "character": "Charakter"
+    }
+  },
+  "AMAZERAN": {
+    "Character": {
+      "FIELDS": {
+        "greeting": {
+          "label": "Begrüßung"
+        },
+        "hp": {
+          "label": "Lebenspunkte",
+          "value": {
+            "label": "Lebenspunkte",
+            "hint": "Aktuelle Lebenspunkte"
+          },
+          "max": {
+            "label": "Maximale Lebenspunkte"
+          }
+        },
+        "notes": {
+          "label": "Notizen"
+        }
+      },
+      "Sheet": {
+        "Tabs": {
+          "attributes": "Attribute",
+          "skills": "Fertigkeiten",
+          "supernatural": "Übernatürlich",
+          "combat": "Kampf",
+          "inventory": "Inventar",
+          "notes": "Notizen"
+        }
+      }
+    }
+  }
+}

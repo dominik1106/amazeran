@@ -1,0 +1,19 @@
+<section class="tab standard-form {{tab.cssClass}}" data-group="primary" data-tab="combat">
+  <div class="form-group">
+    <label
+      data-tooltip-text="{{systemFields.hp.fields.value.hint}}"
+    >{{systemFields.hp.fields.value.label}}</label>
+    <div class="form-fields">
+      {{formInput
+        systemFields.hp.fields.value
+        value=system.hp.value
+        name="system.hp.value"
+      }}
+    </div>
+  </div>
+  {{formGroup
+    systemFields.hp.fields.max
+    value=system.hp.max
+    name="system.hp.max"
+  }}
+</section>

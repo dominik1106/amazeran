@@ -1,0 +1,32 @@
+{
+  "id": "amazeran",
+  "title": "Amazeran",
+  "description": "Boop",
+  "version": "0.0.1",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.370"
+  },
+  "authors": [
+    {
+      "name": "Dominik Schneider"
+    }
+  ],
+  "languages": [
+    {
+      "lang": "de",
+      "name": "Deutsch",
+      "path": "lang/de.json"
+    },
+    {
+      "lang": "en",
+      "name": "English (German)",
+      "path": "lang/de.json"
+    }
+  ],
+  "esmodules": ["amazeran.js"],
+  "styles": ["styles/amazeran.css"],
+  "documentTypes": {
+    "Actor": { "character": {} }
+  }
+}
