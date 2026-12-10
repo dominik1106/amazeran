@@ -1,6 +1,58 @@
-<section
-  class="tab standard-form {{tab.cssClass}}"
-  data-group="primary"
-  data-tab="skills"
->
+<section class="tab {{tab.cssClass}}" data-group="primary" data-tab="skills">
+  <table class="skills">
+    <thead>
+      <tr>
+        <th>{{localize "AMAZERAN.Character.Sheet.Skills.name"}}</th>
+        <th>{{localize "AMAZERAN.Character.Sheet.Skills.check"}}</th>
+        <th>{{localize "AMAZERAN.Character.Sheet.Skills.base"}}</th>
+        <th>{{localize "AMAZERAN.Character.Sheet.Skills.fw"}}</th>
+        <th>{{localize "AMAZERAN.Character.Sheet.Skills.pw"}}</th>
+        <th>{{localize "AMAZERAN.Character.Sheet.Skills.pwt"}}</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each system.skills as |skill|}}
+      <tr data-item-id="{{skill.itemId}}">
+        <td>
+          {{skill.name}}
+          {{#if skill.talents.length}}
+          <ul class="talents">
+            {{#each skill.talents as |talent|}}
+            <li data-item-id="{{talent.itemId}}">
+              <a data-action="editItem">{{talent.name}}</a>
+            </li>
+            {{/each}}
+          </ul>
+          {{/if}}
+        </td>
+        <td>{{#each skill.check}}{{this}}{{#unless @last}}/{{/unless}}{{/each}}</td>
+        <td>{{skill.base}}</td>
+        <td>{{skill.fw}}</td>
+        <td>{{skill.pw}}</td>
+        <td>{{skill.pwt}}</td>
+        <td class="controls">
+          <button type="button" class="icon fa-solid fa-pen" data-action="editItem"></button>
+          <button type="button" class="icon fa-solid fa-trash" data-action="deleteItem"></button>
+        </td>
+      </tr>
+      {{else}}
+      <tr><td colspan="7">{{localize "AMAZERAN.Character.Sheet.Skills.empty"}}</td></tr>
+      {{/each}}
+    </tbody>
+  </table>
+
+  {{#if system.orphanedTalents.length}}
+  <fieldset>
+    <legend>{{localize "AMAZERAN.Character.Sheet.Skills.orphaned"}}</legend>
+    <ul>
+      {{#each system.orphanedTalents as |talent|}}
+      <li data-item-id="{{talent.itemId}}">
+        <a data-action="editItem">{{talent.name}}</a>
+        <button type="button" class="icon fa-solid fa-trash" data-action="deleteItem"></button>
+      </li>
+      {{/each}}
+    </ul>
+  </fieldset>
+  {{/if}}
 </section>

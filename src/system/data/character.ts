@@ -13,10 +13,10 @@ type DerivedSkill = {
   name: string;
   check: [AttributeKey, AttributeKey, AttributeKey];
   talents: DerivedTalent[];
-  base: number,
-  fw: number,
-  pw: number,
-  pwt: number
+  base: number;
+  fw: number;
+  pw: number;
+  pwt: number;
 };
 
 type CharacterDerivedData = {
@@ -104,7 +104,7 @@ export class CharacterDataModel extends foundry.abstract.TypeDataModel<
         base,
         fw,
         pw: base + Math.round(fw / 2),
-        pwt: base + fw
+        pwt: base + fw,
       };
     });
 

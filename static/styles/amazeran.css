@@ -68,3 +68,20 @@
     font-weight: bold;
   }
 }
+
+/* .amazeran.sheet {
+  --color-header-background: transparent;
+
+  .window-header {
+    color: var(--color-text-primary);
+    border-bottom: none;
+
+    .window-title {
+      color: inherit;
+    }
+
+    button.header-control {
+      --button-text-color: var(--color-text-primary);
+    }
+  }
+} */

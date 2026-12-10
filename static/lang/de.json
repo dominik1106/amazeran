@@ -13,15 +13,26 @@
       "FIELDS": {
         "check": {
           "label": "Probe",
-          "first": { "label": "Erste Eigenschaft" },
-          "second": { "label": "Zweite Eigenschaft" },
-          "third": { "label": "Dritte Eigenschaft" }
+          "first": {
+            "label": "Erste Eigenschaft"
+          },
+          "second": {
+            "label": "Zweite Eigenschaft"
+          },
+          "third": {
+            "label": "Dritte Eigenschaft"
+          }
+        },
+        "fw": {
+          "label": "Fertigkeitswert"
         }
       }
     },
     "Talent": {
       "FIELDS": {
-        "skill": { "label": "Fertigkeit" }
+        "skill": {
+          "label": "Fertigkeit"
+        }
       }
     },
     "Attribute": {
@@ -97,6 +108,16 @@
           "combat": "Kampf",
           "inventory": "Inventar",
           "notes": "Notizen"
+        },
+        "Skills": {
+          "name": "Fertigkeit",
+          "check": "Probe",
+          "base": "Basis",
+          "fw": "FW",
+          "pw": "PW",
+          "pwt": "PW (T)",
+          "empty": "Keine Fertigkeiten. Ziehe eine Fertigkeit auf den Bogen.",
+          "orphaned": "Talente ohne Fertigkeit"
         },
         "Conditions": {
           "bloodied": "Angeschlagen"

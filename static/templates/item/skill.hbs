@@ -22,4 +22,12 @@
       localize=true
     }}
   </fieldset>
+  {{#if document.actor}}
+  {{formGroup
+      systemFields.fw
+      value=system.fw
+      name="system.fw"
+      localize=true
+    }}
+  {{/if}}
 </div>

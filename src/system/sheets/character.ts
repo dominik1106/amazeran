@@ -15,6 +15,10 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       icon: 'fa-solid fa-person',
     },
     form: { submitOnChange: true },
+    actions: {
+      editItem: CharacterSheet.#onEditItem,
+      deleteItem: CharacterSheet.#onDeleteItem,
+    }
   } satisfies foundry.applications.sheets.ActorSheetV2.DefaultOptions;
 
   static override PARTS = {
@@ -77,5 +81,18 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     // Each tab part gets its own tab descriptor as `tab`, for `{{tab.cssClass}}` in the template.
     const tab = context.tabs?.[partId];
     return tab ? { ...partContext, tab } : partContext;
+  }
+
+  #itemFromTarget(target: HTMLElement) {
+    const id = target.closest<HTMLElement>('[data-item-id]')?.dataset.itemId;
+    return id ? this.actor.items.get(id) : undefined;
+  }
+
+  static async #onEditItem(this: CharacterSheet, _event: PointerEvent, target: HTMLElement) {
+    await this.#itemFromTarget(target)?.sheet?.render(true);
+  }
+
+  static async #onDeleteItem(this: CharacterSheet, _event: PointerEvent, target: HTMLElement) {
+    await this.#itemFromTarget(target)?.deleteDialog();
   }
 }
