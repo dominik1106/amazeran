@@ -63,7 +63,12 @@
       },
       "Derived": {
         "label": "Abgeleitete Werte",
-        "woundThreshold": "Wundschwelle"
+        "woundThreshold": "Wundschwelle",
+        "magicResistance": "Magieresistenz",
+        "speed": "Geschwindigkeit",
+        "initiative": "Initiative",
+        "damageBonus": "Schadensbonus",
+        "endurance": "Durchhaltevermögen"
       },
       "Sheet": {
         "Tabs": {

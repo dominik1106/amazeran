@@ -12,7 +12,8 @@ type CharacterDerivedData = {
     magicResistance: number;
     speed: number;
     initiative: number;
-    strengthDamageBonus: number;
+    damageBonus: number;
+    endurance: number;
   };
   hp: CharacterInitialized['hp'] & {
     bloodied: boolean;
@@ -64,7 +65,8 @@ export class CharacterDataModel extends foundry.abstract.TypeDataModel<
       magicResistance: 4 + Math.floor(attributes.MU / 4),
       speed: 4 + Math.floor(attributes.GE / 4),
       initiative: attributes.IN,
-      strengthDamageBonus: Math.floor(attributes.KK / 4),
+      damageBonus: Math.floor(attributes.KK / 4),
+      endurance: attributes.KO,
     };
 
     this.hp.bloodied = this.hp.value <= Math.floor(this.hp.max / 2);
