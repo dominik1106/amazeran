@@ -277,12 +277,26 @@
     border-bottom-right-radius: 0;
   }
 
-  /* Chips (talents): the same buttons, separate, in equal-width columns that wrap. */
+  /* Chips (talents): the joined look as a block of equal-width columns that wraps.
+     Square buttons share their borders; the block itself has the rounded outer corners. */
   &.chips {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
-    gap: 0.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  padding: 1px 0 0 1px;
+  border-radius: 4px;
+  overflow: hidden;
+
+  button {
+    flex: 1 1 auto;          /* as wide as the name, then rows are filled out */
+    margin: -1px 0 0 -1px;   /* shared 1px lines, as before */
+    border-radius: 0;
   }
+
+  /* "Kein Talent" (always the first button) takes the whole first row; the talents wrap below. */
+  button:first-of-type {
+    flex-basis: 100%;
+  }
+}
 
   /* Pressed looks like hovered, as Foundry does for its own toggle buttons. */
   button[aria-pressed='true'] {

@@ -59,7 +59,7 @@ export class CheckDialog extends HandlebarsApplicationMixin(ApplicationV2) {
       icon: 'fa-solid fa-dice-d20',
       contentClasses: ['standard-form'],
     },
-    position: { width: 680 },
+    position: { width: 780 },
     actions: {
       selectSegment: CheckDialog.#onSelectSegment,
     },
