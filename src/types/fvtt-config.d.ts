@@ -3,6 +3,11 @@ import type { SkillDataModel } from '../system/data/skill';
 import type { TalentDataModel } from '../system/data/talent';
 
 declare module 'fvtt-types/configuration' {
+  // Everything that rolls or renders runs after `ready`, so treat game globals as initialized.
+  interface AssumeHookRan {
+    ready: never;
+  }
+
   interface DataModelConfig {
     Actor: { character: typeof CharacterDataModel };
     Item: { skill: typeof SkillDataModel; talent: typeof TalentDataModel };

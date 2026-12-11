@@ -1,4 +1,5 @@
 import type { AttributeKey } from '../config/attributes';
+import { rollCheck } from '../rolls';
 import { makeAttributesField } from './fields/attributes';
 
 const { HTMLField, NumberField, SchemaField, StringField } =
@@ -112,5 +113,15 @@ export class CharacterDataModel extends foundry.abstract.TypeDataModel<
     this.orphanedTalents = talents
       .filter((t) => !skillNames.has(t.system.skill))
       .map((t) => ({ itemId: t.id, name: t.name }));
+  }
+
+  async rollSkill(itemId: string, { fastForward = false } = {}) {
+    const skill = this.skills.find((s) => s.itemId === itemId);
+    if (!skill) return null;
+    return rollCheck(this.parent, {
+      label: skill.name,
+      target: skill.pw,
+      fastForward,
+    });
   }
 }

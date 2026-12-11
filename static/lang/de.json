@@ -9,6 +9,29 @@
     }
   },
   "AMAZERAN": {
+    "Roll": {
+      "roll": "Würfeln",
+      "target": "Probenwert",
+      "difficulty": "Schwierigkeit",
+      "difficultyHint": "Optional. Ohne Schwierigkeit wird nur das Ergebnis gezeigt.",
+      "modifier": "Modifikator",
+      "highQuality": "Hohe Qualität",
+      "highQualityHint": "Jede Stufe zieht 4 vom Ergebnis ab.",
+      "dice": "Würfel",
+      "dice1": "1W20",
+      "dice3": "3W20",
+      "low": "niedrig",
+      "high": "hoch",
+      "countsHighest": "Der höchste Würfel zählt.",
+      "countsSecondHighest": "Der zweithöchste Würfel zählt.",
+      "schips": "Schips",
+      "schipsNone": "Regulär / Keine Schips",
+      "schipsWithoutTrait": "Schips ohne Eigenheit",
+      "schipsWithTrait": "Schips mit Eigenheit",
+      "messageMode": "Sichtbarkeit",
+      "success": "Gelungen",
+      "failure": "Misslungen"
+    },
     "Skill": {
       "FIELDS": {
         "check": {

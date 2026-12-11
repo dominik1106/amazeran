@@ -1,0 +1,24 @@
+{{#*inline "segmented"}}
+<div class="form-group stacked">
+  <span class="label">{{localize label}}</span>
+  <div class="segmented" role="group">
+    <input type="hidden" name="{{name}}" value="{{value}}">
+    {{#each options as |option|}}
+    <button type="button" data-action="selectSegment" data-value="{{option.value}}"
+            aria-pressed="{{#if option.pressed}}true{{else}}false{{/if}}">
+      {{localize option.label}}
+    </button>
+    {{/each}}
+  </div>
+  {{#if hint}}<p class="hint">{{localize hint}}</p>{{/if}}
+</div>
+{{/inline}}
+
+<div class="check-choices">
+  <p class="check-target">
+    {{localize "AMAZERAN.Roll.target"}}: <strong>{{target}}</strong>
+  </p>
+
+  {{> segmented name="dice" label=fields.dice.label value=config.dice options=diceOptions}}
+  {{> segmented name="schips" label=fields.schips.label value=config.schips options=schipsOptions}}
+</div>

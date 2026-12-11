@@ -1,0 +1,88 @@
+import { CheckDialog } from './applications/check-dialog';
+import {
+  CHECK_SCHIPS,
+  CheckConfig,
+  type CheckConfigData,
+  type RollMessageMode,
+} from './data/check-config';
+
+export type CheckOptions = {
+  /** Shown in the dialog title and chat flavor, e.g. "Klettern". */
+  label: string;
+  /** The value added to the dice, e.g. a skill's PW. */
+  target: number;
+  /** Pre-filled dialog values; anything left out uses the schema's initial value. */
+  defaults?: CheckConfigData;
+  /** Skip the dialog (e.g. shift-click) and roll with the defaults. */
+  fastForward?: boolean;
+};
+
+/** The user's current chat mode, if it is one that suits a roll. */
+const defaultMessageMode = (): RollMessageMode => {
+  const mode = game.settings.get('core', 'messageMode');
+  return mode === 'gm' || mode === 'blind' || mode === 'self' ? mode : 'public';
+};
+
+export async function rollCheck(
+  actor: Actor.Implementation,
+  { label, target, defaults = {}, fastForward = false }: CheckOptions,
+) {
+  const initial = new CheckConfig({
+    messageMode: defaultMessageMode(),
+    ...defaults,
+  });
+
+  const config = fastForward
+    ? initial
+    : await CheckDialog.prompt({ label, target, config: initial });
+  if (!config) return null; // dialog closed
+
+  const { difficulty } = config;
+  // High quality lowers the result; only add terms that are set, so the chat formula stays short.
+  const formula = [
+    config.diceFormula,
+    '@target',
+    config.modifier ? '@modifier' : '',
+    config.qualityPenalty ? '- @quality' : '',
+  ]
+    .filter(Boolean)
+    .join(' + ')
+    .replace('+ -', '-');
+  const roll = await new Roll(formula, {
+    target,
+    modifier: config.modifier,
+    quality: config.qualityPenalty,
+  }).evaluate();
+  // Without a difficulty there is nothing to compare against.
+  const success = difficulty === null ? null : roll.total >= difficulty;
+
+  const details: string[] = [];
+  if (difficulty !== null) {
+    details.push(`${_loc('AMAZERAN.Roll.difficulty')} ${difficulty}`);
+  }
+  if (config.highQuality) {
+    details.push(`${_loc('AMAZERAN.Roll.highQuality')} ${config.highQuality}`);
+  }
+  if (config.schipsMode !== 'none') {
+    details.push(_loc(CHECK_SCHIPS[config.schipsMode].label));
+  }
+
+  let flavor = details.length ? `${label} (${details.join(', ')})` : label;
+  if (success !== null) {
+    const outcome = _loc(
+      success ? 'AMAZERAN.Roll.success' : 'AMAZERAN.Roll.failure',
+    );
+    flavor += `: <strong>${outcome}</strong>`;
+  }
+
+  await roll.toMessage(
+    {
+      // Only saved actors can roll (sheets, game.actors), so this is safe.
+      speaker: ChatMessage.getSpeaker({ actor: actor as Actor.Stored }),
+      flavor,
+    },
+    { messageMode: config.rollMessageMode },
+  );
+
+  return { roll, success, difficulty, config };
+}

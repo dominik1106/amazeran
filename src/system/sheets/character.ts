@@ -18,6 +18,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     actions: {
       editItem: CharacterSheet.#onEditItem,
       deleteItem: CharacterSheet.#onDeleteItem,
+      rollCheck: CharacterSheet.#onRollCheck
     }
   } satisfies foundry.applications.sheets.ActorSheetV2.DefaultOptions;
 
@@ -94,5 +95,18 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 
   static async #onDeleteItem(this: CharacterSheet, _event: PointerEvent, target: HTMLElement) {
     await this.#itemFromTarget(target)?.deleteDialog();
+  }
+
+  static async #onRollCheck(this: CharacterSheet, event: PointerEvent, target: HTMLElement) {
+    const { rollType, key } = target.dataset;
+    const itemId = target.closest<HTMLElement>('[data-item-id]')?.dataset.itemId;
+    const system = this.actor.system;
+    // Shift-click rolls straight away with the defaults.
+    const fastForward = event.shiftKey;
+    switch (rollType) {
+      case 'skill':
+        if (itemId) await system.rollSkill(itemId, { fastForward });
+        return;
+    }
   }
 }
