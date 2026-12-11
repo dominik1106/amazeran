@@ -1,3 +1,7 @@
 <header class="sheet-header">
-  {{formGroup fields.name value=document.name}}
+  <img class="profile-img" src="{{document.img}}" alt="{{document.name}}" {{#if editable}}data-action="editImage"
+    data-edit="img" {{/if}}>
+  <div>
+    {{formGroup fields.name value=document.name}}
+  </div>
 </header>

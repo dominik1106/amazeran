@@ -1,26 +1,24 @@
 .amazeran.sheet.actor {
-  .window-content {
-    display: grid;
-    grid-template-columns: 120px 1fr;
-    grid-template-rows: auto auto 1fr;
-    column-gap: 0.75rem;
-    align-items: start;
+  /* Size of the portrait in the header; change it here only. */
+  --portrait-size: 5rem;
 
-    /* Header, tab navigation and tab bodies all go in the right column. */
-    > * {
-      grid-column: 2;
+  .sheet-header {
+    display: flex;
+    /* align-items: center; */
+    gap: 0.75rem;
+
+    > div {
+      flex: 1;
     }
-  }
-
-  .sheet-sidebar {
-    grid-column: 1;
-    grid-row: 1 / span 3;
+    margin: 0.5rem;
   }
 
   .profile-img {
     display: block;
-    width: 100%;
-    aspect-ratio: 1;
+    /* Fixed square that never grows or shrinks with the header. */
+    flex: 0 0 var(--portrait-size);
+    width: var(--portrait-size);
+    height: var(--portrait-size);
     object-fit: cover;
     border: none;
     border-radius: 4px;

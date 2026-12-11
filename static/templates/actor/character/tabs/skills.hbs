@@ -4,7 +4,8 @@
       <tr>
         <th></th>
         <th>{{localize "AMAZERAN.Character.Sheet.Skills.name"}}</th>
-        <th>{{localize "AMAZERAN.Character.Sheet.Skills.check"}}</th>
+        {{!-- <th>{{localize "AMAZERAN.Character.Sheet.Skills.check"}}</th> --}}
+        <th>{{localize "AMAZERAN.Character.Sheet.Skills.talents"}}</th>
         <th>{{localize "AMAZERAN.Character.Sheet.Skills.base"}}</th>
         <th>{{localize "AMAZERAN.Character.Sheet.Skills.fw"}}</th>
         <th>{{localize "AMAZERAN.Character.Sheet.Skills.pw"}}</th>
@@ -19,19 +20,9 @@
           <button type="button" class="inline-control icon fa-solid fa-dice-d20" data-action="rollCheck" data-roll-type="skill"
             data-tooltip="AMAZERAN.Character.Sheet.Skills.roll"></button>
         </td>
-        <td>
-          {{skill.name}}
-          {{#if skill.talents.length}}
-          <ul class="talents">
-            {{#each skill.talents as |talent|}}
-            <li data-item-id="{{talent.itemId}}">
-              <a data-action="editItem">{{talent.name}}</a>
-            </li>
-            {{/each}}
-          </ul>
-          {{/if}}
-        </td>
-        <td>{{#each skill.check}}{{this}}{{#unless @last}}/{{/unless}}{{/each}}</td>
+        <td>{{skill.name}}</td>
+        {{!-- <td>{{#each skill.check}}{{this}}{{#unless @last}}/{{/unless}}{{/each}}</td> --}}
+        <td>{{#each skill.talents}}{{this.name}}{{#unless @last}},{{/unless}}{{/each}}</td>
         <td>{{skill.base}}</td>
         <td>{{skill.fw}}</td>
         <td>{{skill.pw}}</td>

@@ -134,13 +134,15 @@
         },
         "Skills": {
           "name": "Fertigkeit",
+          "talents": "Talente",
           "check": "Probe",
           "base": "Basis",
           "fw": "FW",
           "pw": "PW",
           "pwt": "PW (T)",
           "empty": "Keine Fertigkeiten. Ziehe eine Fertigkeit auf den Bogen.",
-          "orphaned": "Talente ohne Fertigkeit"
+          "orphaned": "Talente ohne Fertigkeit",
+          "roll": "Würfeln"
         },
         "Conditions": {
           "bloodied": "Angeschlagen"

@@ -9,7 +9,7 @@ const TEMPLATES = 'systems/amazeran/templates/actor/character';
 export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   static override DEFAULT_OPTIONS = {
     classes: ['amazeran', 'sheet', 'actor'],
-    position: { width: 580, height: 450 },
+    position: { width: 950, height: 'auto' as const },
     window: {
       resizable: true,
       icon: 'fa-solid fa-person',
@@ -23,7 +23,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   } satisfies foundry.applications.sheets.ActorSheetV2.DefaultOptions;
 
   static override PARTS = {
-    sidebar: { template: `${TEMPLATES}/sidebar.hbs` },
+    // sidebar: { template: `${TEMPLATES}/sidebar.hbs` }, // disabled for now; portrait lives in the header
     header: { template: `${TEMPLATES}/header.hbs` },
     tabs: { template: 'templates/generic/tab-navigation.hbs' },
 
