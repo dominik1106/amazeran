@@ -52,6 +52,18 @@
     }
   }
 
+  /* Weapon tables: a weapon whose skill is missing gets a warning next to its name. */
+  .weapons {
+    .skill-missing {
+      color: var(--color-level-warning);
+    }
+
+    tr.empty td {
+      text-align: center;
+      color: var(--color-text-subtle);
+    }
+  }
+
   /* Row controls: keep the buttons side by side and the column only as wide as they are. */
   td.controls {
     white-space: nowrap;

@@ -8,6 +8,8 @@ import { MiscItemModel } from './system/data/misc-item';
 import { MiscItemSheet } from './system/sheets/misc-item';
 import { MeleeWeaponDataModel } from './system/data/melee-weapon';
 import { MeleeWeaponSheet } from './system/sheets/melee-weapon';
+import { RangedWeaponDataModel } from './system/data/ranged-weapon';
+import { RangedWeaponSheet } from './system/sheets/ranged-weapon';
 import { ITEM_ICONS } from './system/config/item-types';
 
 Hooks.once('init', () => {
@@ -57,5 +59,13 @@ Hooks.once('init', () => {
     types: ['meleeWeapon'],
     makeDefault: true,
     label: 'Amazeran Melee Weapon Sheet',
+  });
+
+  CONFIG.Item.dataModels.rangedWeapon = RangedWeaponDataModel;
+
+  foundry.documents.collections.Items.registerSheet('amazeran', RangedWeaponSheet, {
+    types: ['rangedWeapon'],
+    makeDefault: true,
+    label: 'Amazeran Ranged Weapon Sheet',
   });
 });

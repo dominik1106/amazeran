@@ -22,9 +22,51 @@ type DerivedSkill = {
   pwt: number;
 };
 
-type CharacterItem = {
-  
-}
+type DerivedDamage = {
+  dice: number;
+  faces: number;
+  /** Weapon modifier, plus the damage bonus for melee weapons. */
+  modifier: number;
+  /** Foundry roll formula, e.g. "2d6+3". */
+  formula: string;
+  /** Display form, e.g. "2W6+3". */
+  label: string;
+};
+
+type DerivedWeaponBase = {
+  itemId: string;
+  name: string;
+  /** The skill the weapon asks for ('' = none set). */
+  skill: string;
+  skillFound: boolean;
+  /** The character has the weapon's talent, so PW(T) is used instead of PW. */
+  usesTalent: boolean;
+  /** The check value used for the weapon: PW(T) with the talent, PW without, 0 without the skill. */
+  pw: number;
+  attack: number;
+  damage: DerivedDamage;
+  reach: number;
+};
+
+type DerivedMeleeWeapon = DerivedWeaponBase & { defense: number };
+type DerivedRangedWeapon = DerivedWeaponBase & { drawTime: number };
+
+type WeaponItem = Item.Stored<'meleeWeapon' | 'rangedWeapon'>;
+
+const deriveDamage = (
+  { dice, faces, modifier }: { dice: number; faces: number; modifier: number },
+  bonus: number,
+): DerivedDamage => {
+  const total = modifier + bonus;
+  const mod = total > 0 ? `+${total}` : total < 0 ? `${total}` : '';
+  return {
+    dice,
+    faces,
+    modifier: total,
+    formula: dice > 0 ? `${dice}d${faces}${mod}` : `${total}`,
+    label: dice > 0 ? `${dice}W${faces}${mod}` : `${total}`,
+  };
+};
 
 type CharacterDerivedData = {
   derived: {
@@ -40,6 +82,8 @@ type CharacterDerivedData = {
   };
   skills: DerivedSkill[];
   orphanedTalents: OrphanedTalent[];
+  meleeWeapons: DerivedMeleeWeapon[];
+  rangedWeapons: DerivedRangedWeapon[];
 };
 
 const defineSchema = () => ({
@@ -119,6 +163,38 @@ export class CharacterDataModel extends foundry.abstract.TypeDataModel<
     this.orphanedTalents = talents
       .filter((t) => !skillNames.has(t.system.skill))
       .map((t) => ({ itemId: t.id, name: t.name, skill: t.system.skill }));
+
+    // Weapons: the skill and talent are matched by name, like talents to skills.
+    const deriveWeapon = (weapon: WeaponItem, damageBonus: number): DerivedWeaponBase => {
+      const { system } = weapon;
+      const skill = this.skills.find((s) => s.name === system.skill);
+      const usesTalent =
+        !!skill && !!system.talent && skill.talents.some((t) => t.name === system.talent);
+      const pw = !skill ? 0 : usesTalent ? skill.pwt : skill.pw;
+      return {
+        itemId: weapon.id,
+        name: weapon.name,
+        skill: system.skill,
+        skillFound: !!skill,
+        usesTalent,
+        pw,
+        attack: pw + system.weaponModifiers.attack,
+        damage: deriveDamage(system.damage, damageBonus),
+        reach: system.reach,
+      };
+    };
+
+    const { meleeWeapon: meleeWeapons, rangedWeapon: rangedWeapons } =
+      this.parent.itemTypes;
+    this.meleeWeapons = meleeWeapons.map((weapon) => {
+      const base = deriveWeapon(weapon, this.derived.damageBonus);
+      return { ...base, defense: base.pw + weapon.system.weaponModifiers.defense };
+    });
+    // Ranged weapons do not get the damage bonus from KK.
+    this.rangedWeapons = rangedWeapons.map((weapon) => ({
+      ...deriveWeapon(weapon, 0),
+      drawTime: weapon.system.drawTime,
+    }));
   }
 
   /** Attribute check: the PW is twice the attribute value; no talents. */

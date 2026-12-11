@@ -7,7 +7,8 @@
       "misc": "Gegenstand",
       "skill": "Fertigkeit",
       "talent": "Talent",
-      "meleeWeapon": "Nahkampfwaffe"
+      "meleeWeapon": "Nahkampfwaffe",
+      "rangedWeapon": "Fernkampfwaffe"
     }
   },
   "AMAZERAN": {
@@ -65,7 +66,7 @@
         }
       }
     },
-    "MeleeWeapon": {
+    "Weapon": {
       "FIELDS": {
         "damage": {
           "label": "Schaden",
@@ -81,6 +82,11 @@
         "reach": { "label": "Reichweite" },
         "skill": { "label": "Fertigkeit" },
         "talent": { "label": "Talent" }
+      }
+    },
+    "RangedWeapon": {
+      "FIELDS": {
+        "drawTime": { "label": "Ladezeit" }
       }
     },
     "Skill": {
@@ -208,6 +214,25 @@
         },
         "Conditions": {
           "bloodied": "Angeschlagen"
+        },
+        "Combat": {
+          "melee": "Nahkampfwaffen",
+          "ranged": "Fernkampfwaffen",
+          "name": "Name",
+          "attack": "AT",
+          "attackLong": "Attacke",
+          "defense": "VT",
+          "defenseLong": "Verteidigung",
+          "rangedAttack": "FK",
+          "rangedAttackLong": "Fernkampf",
+          "damage": "TP",
+          "damageLong": "Trefferpunkte",
+          "reach": "RW",
+          "reachLong": "Reichweite",
+          "drawTime": "LZ",
+          "drawTimeLong": "Ladezeit",
+          "none": "Keine Waffen.",
+          "skillMissing": "Fertigkeit „{skill}“ fehlt: PW 0"
         }
       }
     }
