@@ -4,6 +4,7 @@
       "character": "Charakter"
     },
     "Item": {
+      "misc": "Gegenstand",
       "skill": "Fertigkeit",
       "talent": "Talent"
     }
@@ -40,6 +41,22 @@
       "knowledge": "Wissen",
       "nature": "Natur",
       "craft": "Handwerk"
+    },
+    "PhysicalItem": {
+      "FIELDS": {
+        "description": {
+          "label": "Beschreibung"
+        },
+        "amount": {
+          "label": "Anzahl"
+        },
+        "hardness": {
+          "label": "Härte"
+        },
+        "wear": {
+          "label": "Beschädigung"
+        }
+      }
     },
     "Skill": {
       "FIELDS": {

@@ -4,6 +4,8 @@ import { SkillDataModel } from './system/data/skill';
 import { SkillSheet } from './system/sheets/skill';
 import { TalentDataModel } from './system/data/talent';
 import { TalentSheet } from './system/sheets/talent';
+import { MiscItemModel } from './system/data/misc-item';
+import { MiscItemSheet } from './system/sheets/misc-item';
 
 Hooks.once('init', () => {
   console.log('Amazeran | Hello, world!');
@@ -34,5 +36,13 @@ Hooks.once('init', () => {
     types: ['talent'],
     makeDefault: true,
     label: 'Amazeran Talent Sheet',
+  });
+
+  CONFIG.Item.dataModels.misc = MiscItemModel;
+
+  foundry.documents.collections.Items.registerSheet('amazeran', MiscItemSheet, {
+    types: ['misc'],
+    makeDefault: true,
+    label: 'Amazeran Misc Item Sheet',
   });
 });
