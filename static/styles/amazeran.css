@@ -52,6 +52,17 @@
     }
   }
 
+  /* Row controls: keep the buttons side by side and the column only as wide as they are. */
+  td.controls {
+    white-space: nowrap;
+    width: 1%;
+
+    /* Core makes every button display: flex (a block), which always starts a new line. */
+    button {
+      display: inline-flex;
+    }
+  }
+
   /* Talents whose skill is missing: name, then the skill it asks for (muted). */
   .orphaned-talents li {
     display: flex;

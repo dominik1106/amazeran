@@ -1,3 +1,4 @@
+import { ITEM_ICONS } from '../config/item-types';
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ItemSheetV2 } = foundry.applications.sheets;
 
@@ -5,7 +6,7 @@ export class MiscItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
   static override DEFAULT_OPTIONS = {
     classes: ['amazeran', 'sheet', 'item', 'misc'],
     position: { width: 400, height: 'auto' as const },
-    window: { resizable: true, icon: 'fa-solid fa-briefcase' },
+    window: { resizable: true, icon: ITEM_ICONS.misc },
     form: { submitOnChange: true },
   } satisfies foundry.applications.sheets.ItemSheetV2.DefaultOptions;
 

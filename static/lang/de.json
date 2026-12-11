@@ -202,6 +202,10 @@
           "search": "Fertigkeiten und Talente suchen …",
           "noResults": "Keine passenden Fertigkeiten oder Talente."
         },
+        "Inventory": {
+          "name": "Name",
+          "amount": "Anzahl"
+        },
         "Conditions": {
           "bloodied": "Angeschlagen"
         }

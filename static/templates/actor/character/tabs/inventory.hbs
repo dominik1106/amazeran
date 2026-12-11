@@ -1,6 +1,27 @@
-<section
-  class="tab standard-form {{tab.cssClass}}"
-  data-group="primary"
-  data-tab="inventory"
->
+<section class="tab standard-form {{tab.cssClass}}" data-group="primary" data-tab="inventory">
+  <table class="skills">
+    <thead>
+      <tr>
+        <th>{{localize "AMAZERAN.Character.Sheet.Inventory.name"}}</th>
+        <th>{{localize "AMAZERAN.Character.Sheet.Inventory.amount"}}</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each inventory as |item|}}
+      <tr data-item-id="{{item.id}}">
+        <td><i class="{{lookup @root.itemIcons item.type}}"></i> {{item.name}}</td>
+        <td>{{item.system.amount}}</td>
+        <td class="controls">
+          <button type="button" class="inline-control icon fa-solid fa-pen" data-action="editItem"></button>
+          <button type="button" class="inline-control icon fa-solid fa-trash" data-action="deleteItem"></button>
+        </td>
+      </tr>
+      {{else}}
+      <tr>
+        <td colspan="3">…</td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
 </section>

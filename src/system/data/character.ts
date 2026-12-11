@@ -22,6 +22,10 @@ type DerivedSkill = {
   pwt: number;
 };
 
+type CharacterItem = {
+  
+}
+
 type CharacterDerivedData = {
   derived: {
     woundThreshold: number;

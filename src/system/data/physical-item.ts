@@ -1,5 +1,20 @@
 const { NumberField, StringField } = foundry.data.fields;
 
+import type { DataModelConfig } from 'fvtt-types/configuration';
+
+type ItemModels = DataModelConfig['Item'];
+
+/** 'misc' | 'meleeWeapon' (and every future type built on PhysicalItemModel) */
+export type PhysicalItemType = {
+  [K in keyof ItemModels]: InstanceType<ItemModels[K]> extends PhysicalItemModel<any> ? K : never;
+}[keyof ItemModels];
+
+export type PhysicalItem = Item.Stored<PhysicalItemType>;
+
+export function isPhysicalItem(item: Item.Stored): item is PhysicalItem {
+  return item.system instanceof PhysicalItemModel;
+}
+
 /** Fields every physical item has; spread into each item type's schema. */
 export const physicalItemFields = () => ({
   description: new StringField({ required: true, blank: true, initial: '' }),

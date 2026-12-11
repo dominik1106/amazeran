@@ -8,9 +8,12 @@ import { MiscItemModel } from './system/data/misc-item';
 import { MiscItemSheet } from './system/sheets/misc-item';
 import { MeleeWeaponDataModel } from './system/data/melee-weapon';
 import { MeleeWeaponSheet } from './system/sheets/melee-weapon';
+import { ITEM_ICONS } from './system/config/item-types';
 
 Hooks.once('init', () => {
   console.log('Amazeran | Hello, world!');
+
+  Object.assign(CONFIG.Item.typeIcons, ITEM_ICONS);
 
   CONFIG.Actor.dataModels.character = CharacterDataModel;
 
