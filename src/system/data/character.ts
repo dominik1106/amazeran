@@ -1,4 +1,4 @@
-import type { AttributeKey } from '../config/attributes';
+import { ATTRIBUTES, type AttributeKey } from '../config/attributes';
 import { rollCheck } from '../rolls';
 import { makeAttributesField } from './fields/attributes';
 
@@ -117,12 +117,23 @@ export class CharacterDataModel extends foundry.abstract.TypeDataModel<
       .map((t) => ({ itemId: t.id, name: t.name, skill: t.system.skill }));
   }
 
+  /** Attribute check: the PW is twice the attribute value; no talents. */
+  async rollAttribute(key: AttributeKey, { fastForward = false } = {}) {
+    return rollCheck(this.parent, {
+      label: game.i18n.localize(ATTRIBUTES[key].label),
+      pw: this.attributes[key] * 2,
+      fastForward,
+    });
+  }
+
   async rollSkill(itemId: string, { fastForward = false } = {}) {
     const skill = this.skills.find((s) => s.itemId === itemId);
     if (!skill) return null;
     return rollCheck(this.parent, {
       label: skill.name,
-      target: skill.pw,
+      pw: skill.pw,
+      pwt: skill.pwt,
+      talents: skill.talents.map((t) => ({ id: t.itemId, label: t.name })),
       fastForward,
     });
   }

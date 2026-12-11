@@ -38,5 +38,9 @@ export const ATTRIBUTES = {
 export type AttributeKey = keyof typeof ATTRIBUTES;
 export const ATTRIBUTE_KEYS = Object.keys(ATTRIBUTES) as AttributeKey[];
 
+/** Narrows an untrusted string (e.g. from a `data-key` attribute) to an attribute key. */
+export const isAttributeKey = (key: unknown): key is AttributeKey =>
+  typeof key === 'string' && Object.hasOwn(ATTRIBUTES, key);
+
 /** Dropdown choices: the abbreviation (MU, KL, …) for each attribute. */
 export const ATTRIBUTE_CHOICES = toChoices(ATTRIBUTES, 'abbr');

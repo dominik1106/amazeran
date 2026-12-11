@@ -12,7 +12,13 @@
   "AMAZERAN": {
     "Roll": {
       "roll": "Würfeln",
-      "target": "Probenwert",
+      "checkValue": "Probenwert",
+      "talent": "Talent",
+      "noTalent": "Kein Talent",
+      "pw": "PW",
+      "pwt": "PWT",
+      "total": "Gesamt",
+      "needed": "Gegen {difficulty}: Würfel muss {needed}+ zeigen",
       "difficulty": "Schwierigkeit",
       "difficultyHint": "Optional. Ohne Schwierigkeit wird nur das Ergebnis gezeigt.",
       "modifier": "Modifikator",

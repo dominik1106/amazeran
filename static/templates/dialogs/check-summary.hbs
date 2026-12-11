@@ -1,0 +1,50 @@
+<aside class="check-summary" aria-live="polite">
+  <header>
+    <h3>
+      {{label}}
+    </h3>
+    {{!-- Reserved whenever talents are offered, so the card doesn't jump when one is (de)selected.
+          Attribute checks have no talents and no empty line. --}}
+    {{#if talentOptions}}<span class="talent">{{summary.talent}}</span>{{/if}}
+    <p class="formula">{{summary.dice}} <strong>{{summary.total}}</strong></p>
+  </header>
+
+  <ul class="breakdown">
+    <li>
+      <span>{{localize summary.valueLabel}}</span>
+      <strong>{{summary.checkValue}}</strong>
+    </li>
+    {{#each summary.modifiers as |mod|}}
+    <li class="{{mod.css}}">
+      <span>{{mod.label}}</span>
+      <strong>{{mod.value}}</strong>
+    </li>
+    {{/each}}
+    <li class="total">
+      <span>{{localize "AMAZERAN.Roll.total"}}</span>
+      <strong>{{summary.total}}</strong>
+    </li>
+  </ul>
+
+  {{#if summary.difficulty}}
+  <p class="chance">
+    {{localize "AMAZERAN.Roll.needed" difficulty=summary.difficulty needed=summary.needed}}
+    {{!-- <strong>{{summary.chance}}</strong> --}}
+  </p>
+  {{/if}}
+
+  <div class="dice-preview">
+    <div class="dice" aria-hidden="true">
+      {{#each dicePreview as |die|}}
+      <i class="fa-solid fa-dice-d20{{#if die.counted}} counted{{/if}}"></i>
+      {{/each}}
+    </div>
+    {{!-- A scale under the dice instead of labels beside them: fits 5 dice in the card. --}}
+    <div class="scale">
+      <span>{{localize "AMAZERAN.Roll.low"}}</span>
+      <i class="fa-solid fa-arrow-right-long" inert></i>
+      <span>{{localize "AMAZERAN.Roll.high"}}</span>
+    </div>
+    <p class="hint">{{localize countedCaption}}</p>
+  </div>
+</aside>

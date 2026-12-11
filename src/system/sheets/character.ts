@@ -1,3 +1,4 @@
+import { isAttributeKey } from '../config/attributes';
 import type { DeepPartial } from 'fvtt-types/utils';
 import { prepareAttributes } from './attributes';
 
@@ -151,6 +152,10 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     // Shift-click rolls straight away with the defaults.
     const fastForward = event.shiftKey;
     switch (rollType) {
+      case 'attribute':
+        if (isAttributeKey(key))
+          await system.rollAttribute(key, { fastForward });
+        return;
       case 'skill':
         if (itemId) await system.rollSkill(itemId, { fastForward });
         return;

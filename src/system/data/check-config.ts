@@ -27,6 +27,15 @@ export const CHECK_SCHIPS = {
 export type SchipsMode = keyof typeof CHECK_SCHIPS;
 
 const defineSchema = () => ({
+  // The talent used (its item id), '' = none. The dialog offers the skill's talents;
+  // rollCheck ignores an id that is not among them.
+  talent: new StringField({
+    required: true,
+    nullable: false,
+    blank: true,
+    initial: '',
+    label: 'AMAZERAN.Roll.talent',
+  }),
   // Optional: without a difficulty the roll only reports its total.
   difficulty: new NumberField({
     required: true,

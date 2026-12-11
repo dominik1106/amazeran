@@ -2,10 +2,10 @@
   <fieldset class="attributes">
     <legend>{{localize systemFields.attributes.label}}</legend>
     {{#each attributes as |attr|}}
-    {{!-- {{formGroup attr.field value=attr.value name=attr.name localize=true}} --}}
-    <div class="attribute" data-attribute="{{attr.key}}">
-      <label>{{localize attr.abbr}}</label>
-      {{formInput attr.field value=attr.value name=attr.name}}
+    <div class="attribute">
+      <button type="button" class="inline-control icon fa-solid fa-dice-d20" data-action="rollCheck"
+              data-roll-type="attribute" data-key="{{attr.key}}" data-tooltip="AMAZERAN.Roll.roll"></button>
+      {{formGroup attr.field value=attr.value name=attr.name localize=true}}
     </div>
     {{/each}}
   </fieldset>

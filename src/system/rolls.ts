@@ -6,11 +6,18 @@ import {
   type RollMessageMode,
 } from './data/check-config';
 
+/** A talent the check can be made with, offered in the dialog. */
+export type CheckTalent = { id: string; label: string };
+
 export type CheckOptions = {
   /** Shown in the dialog title and chat flavor, e.g. "Klettern". */
   label: string;
-  /** The value added to the dice, e.g. a skill's PW. */
-  target: number;
+  /** The check value without a talent, e.g. a skill's PW or 2 × an attribute. */
+  pw: number;
+  /** The check value with any of the `talents`; without it no talent is offered. */
+  pwt?: number;
+  /** Talents the player can choose from (all give `pwt`). */
+  talents?: CheckTalent[];
   /** Pre-filled dialog values; anything left out uses the schema's initial value. */
   defaults?: CheckConfigData;
   /** Skip the dialog (e.g. shift-click) and roll with the defaults. */
@@ -25,7 +32,14 @@ const defaultMessageMode = (): RollMessageMode => {
 
 export async function rollCheck(
   actor: Actor.Implementation,
-  { label, target, defaults = {}, fastForward = false }: CheckOptions,
+  {
+    label,
+    pw,
+    pwt,
+    talents = [],
+    defaults = {},
+    fastForward = false,
+  }: CheckOptions,
 ) {
   const initial = new CheckConfig({
     messageMode: defaultMessageMode(),
@@ -34,14 +48,19 @@ export async function rollCheck(
 
   const config = fastForward
     ? initial
-    : await CheckDialog.prompt({ label, target, config: initial });
+    : await CheckDialog.prompt({ label, pw, pwt, talents, config: initial });
   if (!config) return null; // dialog closed
+
+  // Only a talent from the offered list counts; then the check uses the PW(T).
+  const talent =
+    pwt === undefined ? undefined : talents.find((t) => t.id === config.talent);
+  const checkValue = talent && pwt !== undefined ? pwt : pw;
 
   const { difficulty } = config;
   // High quality lowers the result; only add terms that are set, so the chat formula stays short.
   const formula = [
     config.diceFormula,
-    '@target',
+    '@checkValue',
     config.modifier ? '@modifier' : '',
     config.qualityPenalty ? '- @quality' : '',
   ]
@@ -49,7 +68,7 @@ export async function rollCheck(
     .join(' + ')
     .replace('+ -', '-');
   const roll = await new Roll(formula, {
-    target,
+    checkValue,
     modifier: config.modifier,
     quality: config.qualityPenalty,
   }).evaluate();
@@ -57,6 +76,7 @@ export async function rollCheck(
   const success = difficulty === null ? null : roll.total >= difficulty;
 
   const details: string[] = [];
+  if (talent) details.push(talent.label);
   if (difficulty !== null) {
     details.push(`${_loc('AMAZERAN.Roll.difficulty')} ${difficulty}`);
   }
@@ -84,5 +104,5 @@ export async function rollCheck(
     { messageMode: config.rollMessageMode },
   );
 
-  return { roll, success, difficulty, config };
+  return { roll, success, difficulty, talent, config };
 }

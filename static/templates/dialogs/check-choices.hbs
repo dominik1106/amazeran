@@ -1,7 +1,7 @@
 {{#*inline "segmented"}}
 <div class="form-group stacked">
   <span class="label">{{localize label}}</span>
-  <div class="segmented" role="group">
+  <div class="segmented{{#if variant}} {{variant}}{{/if}}" role="group">
     <input type="hidden" name="{{name}}" value="{{value}}">
     {{#each options as |option|}}
     <button type="button" data-action="selectSegment" data-value="{{option.value}}"
@@ -15,10 +15,11 @@
 {{/inline}}
 
 <div class="check-choices standard-form">
-  <p class="check-target">
-    {{localize "AMAZERAN.Roll.target"}}: <strong>{{target}}</strong>
-  </p>
-
   {{> segmented name="dice" label=fields.dice.label value=config.dice options=diceOptions}}
   {{> segmented name="schips" label=fields.schips.label value=config.schips options=schipsOptions}}
+
+  {{#if talentOptions}}
+  {{!-- Any number of talents: separate buttons in a wrapping grid instead of one joined row. --}}
+  {{> segmented name="talent" label=fields.talent.label value=config.talent options=talentOptions variant="chips"}}
+  {{/if}}
 </div>
