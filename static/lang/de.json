@@ -6,7 +6,8 @@
     "Item": {
       "misc": "Gegenstand",
       "skill": "Fertigkeit",
-      "talent": "Talent"
+      "talent": "Talent",
+      "meleeWeapon": "Nahkampfwaffe"
     }
   },
   "AMAZERAN": {
@@ -62,6 +63,24 @@
         "wear": {
           "label": "Beschädigung"
         }
+      }
+    },
+    "MeleeWeapon": {
+      "FIELDS": {
+        "damage": {
+          "label": "Schaden",
+          "dice": { "label": "Würfel" },
+          "faces": { "label": "Seiten" },
+          "modifier": { "label": "Modifikator" }
+        },
+        "weaponModifiers": {
+          "label": "Waffenmodifikatoren",
+          "attack": { "label": "Attacke" },
+          "defense": { "label": "Verteidigung" }
+        },
+        "reach": { "label": "Reichweite" },
+        "skill": { "label": "Fertigkeit" },
+        "talent": { "label": "Talent" }
       }
     },
     "Skill": {

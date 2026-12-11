@@ -1,4 +1,4 @@
-import { PhysicalItemModel, physicalItemFields } from './physical-items';
+import { PhysicalItemModel, physicalItemFields } from './physical-item';
 
 const defineSchema = () => ({
   ...physicalItemFields(),

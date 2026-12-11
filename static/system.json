@@ -28,6 +28,6 @@
   "styles": ["styles/amazeran.css"],
   "documentTypes": {
     "Actor": { "character": {} },
-    "Item": { "misc": {}, "skill": {}, "talent": {} }
+    "Item": { "misc": {}, "skill": {}, "talent": {}, "meleeWeapon": {} }
   }
 }

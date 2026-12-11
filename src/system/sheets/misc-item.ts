@@ -10,7 +10,10 @@ export class MiscItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
   } satisfies foundry.applications.sheets.ItemSheetV2.DefaultOptions;
 
   static override PARTS = {
-    form: { template: '/systems/amazeran/templates/item/misc-item.hbs' },
+    form: {
+      template: '/systems/amazeran/templates/item/misc-item.hbs',
+      templates: ['systems/amazeran/templates/item/parts/physical.hbs'],
+    },
   };
 
   protected override async _prepareContext(

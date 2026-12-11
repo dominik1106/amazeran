@@ -6,6 +6,8 @@ import { TalentDataModel } from './system/data/talent';
 import { TalentSheet } from './system/sheets/talent';
 import { MiscItemModel } from './system/data/misc-item';
 import { MiscItemSheet } from './system/sheets/misc-item';
+import { MeleeWeaponDataModel } from './system/data/melee-weapon';
+import { MeleeWeaponSheet } from './system/sheets/melee-weapon';
 
 Hooks.once('init', () => {
   console.log('Amazeran | Hello, world!');
@@ -44,5 +46,13 @@ Hooks.once('init', () => {
     types: ['misc'],
     makeDefault: true,
     label: 'Amazeran Misc Item Sheet',
+  });
+
+  CONFIG.Item.dataModels.meleeWeapon = MeleeWeaponDataModel;
+
+  foundry.documents.collections.Items.registerSheet('amazeran', MeleeWeaponSheet, {
+    types: ['meleeWeapon'],
+    makeDefault: true,
+    label: 'Amazeran Melee Weapon Sheet',
   });
 });

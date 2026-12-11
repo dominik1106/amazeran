@@ -1,25 +1,4 @@
 <div class="standard-form">
     {{formGroup fields.name value=document.name localize=true}}
-    {{formGroup systemFields.description value=system.description name="system.description"
-    elementType="textarea" rows=4 localize=true}}
-    {{formGroup
-    systemFields.hardness
-    value=system.hardness
-    name="system.hardness"
-    localize=true
-    }}
-    {{formGroup
-    systemFields.wear
-    value=system.wear
-    name="system.wear"
-    localize=true
-    }}
-    {{#if document.actor}}
-    {{formGroup
-    systemFields.amount
-    value=system.amount
-    name="system.amount"
-    localize=true
-    }}
-    {{/if}}
+    {{> "systems/amazeran/templates/item/parts/physical.hbs"}}
 </div>

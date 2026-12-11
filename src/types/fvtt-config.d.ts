@@ -1,4 +1,5 @@
 import type { CharacterDataModel } from '../system/data/character';
+import type { MeleeWeaponDataModel } from '../system/data/melee-weapon';
 import type { MiscItemModel } from '../system/data/misc-item';
 import type { SkillDataModel } from '../system/data/skill';
 import type { TalentDataModel } from '../system/data/talent';
@@ -15,6 +16,7 @@ declare module 'fvtt-types/configuration' {
       misc: typeof MiscItemModel;
       skill: typeof SkillDataModel;
       talent: typeof TalentDataModel;
+      meleeWeapon: typeof MeleeWeaponDataModel;
     };
   }
 }

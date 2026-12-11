@@ -1,0 +1,20 @@
+<div class="standard-form">
+    {{formGroup fields.name value=document.name localize=true}}
+    {{formGroup systemFields.skill value=system.skill name="system.skill" localize=true}}
+    {{formGroup systemFields.talent value=system.talent name="system.talent" localize=true}}
+    <fieldset>
+        <legend>{{localize "AMAZERAN.MeleeWeapon.FIELDS.damage.label"}}</legend>
+        {{formGroup systemFields.damage.fields.dice value=system.damage.dice name="system.damage.dice" localize=true}}
+        {{formGroup systemFields.damage.fields.faces value=system.damage.faces name="system.damage.faces" localize=true}}
+        {{formGroup systemFields.damage.fields.modifier value=system.damage.modifier name="system.damage.modifier" localize=true}}
+    </fieldset>
+
+    <fieldset>
+        <legend>{{localize "AMAZERAN.MeleeWeapon.FIELDS.weaponModifiers.label"}}</legend>
+        {{formGroup systemFields.weaponModifiers.fields.attack value=system.weaponModifiers.attack name="system.weaponModifiers.attack" localize=true}}
+        {{formGroup systemFields.weaponModifiers.fields.defense value=system.weaponModifiers.defense name="system.weaponModifiers.defense" localize=true}}
+    </fieldset>
+    {{formGroup systemFields.reach value=system.reach name="system.reach" localize=true}}
+    <hr>
+    {{> "systems/amazeran/templates/item/parts/physical.hbs"}}
+</div>
