@@ -1,13 +1,23 @@
+import { SKILL_CATEGORY_CHOICES } from '../config/skill-categories';
 import { makeAttributeChoiceField } from './fields/attributes';
 
-const { NumberField, SchemaField } = foundry.data.fields;
+const { NumberField, SchemaField, StringField } = foundry.data.fields;
 
 const defineSchema = () => ({
+  // Optional: '' = not categorised yet, so new skills don't silently get a wrong category.
+  category: new StringField({
+    required: true,
+    nullable: false,
+    blank: true,
+    initial: '',
+    choices: SKILL_CATEGORY_CHOICES,
+  }),
   check: new SchemaField({
     first: makeAttributeChoiceField('CH'),
     second: makeAttributeChoiceField('CH'),
     third: makeAttributeChoiceField('CH'),
   }),
+  // only displayed on actor
   fw: new NumberField({
     required: true,
     nullable: false,

@@ -32,8 +32,20 @@
       "success": "Gelungen",
       "failure": "Misslungen"
     },
+    "SkillCategory": {
+      "melee": "Nahkampf",
+      "ranged": "Fernkampf",
+      "body": "Körper",
+      "social": "Gesellschaft",
+      "knowledge": "Wissen",
+      "nature": "Natur",
+      "craft": "Handwerk"
+    },
     "Skill": {
       "FIELDS": {
+        "category": {
+          "label": "Kategorie"
+        },
         "check": {
           "label": "Probe",
           "first": {
