@@ -3,6 +3,7 @@ import { prepareAttributes } from './attributes';
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
+const { SearchFilter } = foundry.applications.ux;
 
 const TEMPLATES = 'systems/amazeran/templates/actor/character';
 
@@ -18,8 +19,8 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     actions: {
       editItem: CharacterSheet.#onEditItem,
       deleteItem: CharacterSheet.#onDeleteItem,
-      rollCheck: CharacterSheet.#onRollCheck
-    }
+      rollCheck: CharacterSheet.#onRollCheck,
+    },
   } satisfies foundry.applications.sheets.ActorSheetV2.DefaultOptions;
 
   static override PARTS = {
@@ -84,22 +85,68 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     return tab ? { ...partContext, tab } : partContext;
   }
 
+  /**
+   * Live search in the skills tab. Filters every element with a `data-search` attribute
+   * (the skill rows; orphaned talents are always shown);
+   * the input has no `name`, so it is never saved to the actor.
+   */
+  #skillSearch = new SearchFilter({
+    inputSelector: 'input.skill-search',
+    contentSelector: '[data-tab="skills"]',
+    callback: (_event, query, rgx, content) => {
+      if (!content) return;
+      let matches = 0;
+      for (const el of content.querySelectorAll<HTMLElement>('[data-search]')) {
+        const match =
+          !query || SearchFilter.testQuery(rgx, el.dataset.search ?? '');
+        el.hidden = !match;
+        if (match) matches++;
+      }
+      // "Nothing found" only while searching and nothing matched.
+      const empty = content.querySelector<HTMLElement>('.search-empty');
+      if (empty) empty.hidden = !query || matches > 0;
+    },
+  });
+
+  protected override _attachPartListeners(
+    partId: string,
+    htmlElement: HTMLElement,
+    options: DeepPartial<foundry.applications.api.HandlebarsApplicationMixin.RenderOptions>,
+  ) {
+    super._attachPartListeners(partId, htmlElement, options);
+    // Re-bound after every render; bind() restores the query and re-applies the filter.
+    if (partId === 'skills') this.#skillSearch.bind(htmlElement);
+  }
+
   #itemFromTarget(target: HTMLElement) {
     const id = target.closest<HTMLElement>('[data-item-id]')?.dataset.itemId;
     return id ? this.actor.items.get(id) : undefined;
   }
 
-  static async #onEditItem(this: CharacterSheet, _event: PointerEvent, target: HTMLElement) {
+  static async #onEditItem(
+    this: CharacterSheet,
+    _event: PointerEvent,
+    target: HTMLElement,
+  ) {
     await this.#itemFromTarget(target)?.sheet?.render(true);
   }
 
-  static async #onDeleteItem(this: CharacterSheet, _event: PointerEvent, target: HTMLElement) {
+  static async #onDeleteItem(
+    this: CharacterSheet,
+    _event: PointerEvent,
+    target: HTMLElement,
+  ) {
     await this.#itemFromTarget(target)?.deleteDialog();
   }
 
-  static async #onRollCheck(this: CharacterSheet, event: PointerEvent, target: HTMLElement) {
+  static async #onRollCheck(
+    this: CharacterSheet,
+    event: PointerEvent,
+    target: HTMLElement,
+  ) {
     const { rollType, key } = target.dataset;
-    const itemId = target.closest<HTMLElement>('[data-item-id]')?.dataset.itemId;
+    const itemId =
+      target.closest<HTMLElement>('[data-item-id]')?.dataset.itemId;
     const system = this.actor.system;
     // Shift-click rolls straight away with the defaults.
     const fastForward = event.shiftKey;

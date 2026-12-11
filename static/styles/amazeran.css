@@ -28,6 +28,41 @@
     }
   }
 
+  /* Skills table: stripe only the rows that are visible, so filtering keeps the
+     alternating pattern (core's plain nth-child also counts hidden rows). */
+  .skills tbody {
+    tr:nth-child(odd of :not([hidden], .search-empty)) {
+      background-color: var(--table-row-color-odd);
+    }
+
+    tr:nth-child(even of :not([hidden], .search-empty)) {
+      background-color: var(--table-row-color-even);
+    }
+
+    /* The "nothing found" row is a message, not a data row. */
+    tr.search-empty {
+      background: none;
+      text-align: center;
+      color: var(--color-text-subtle);
+    }
+  }
+
+  /* Search above the skills table. */
+  .skill-search-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-block-end: 0.5rem;
+
+    i {
+      color: var(--color-text-subtle);
+    }
+
+    input {
+      flex: 1;
+    }
+  }
+
   .attributes {
     display: grid;
     grid-template-columns: repeat(4, 1fr);

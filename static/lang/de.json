@@ -142,7 +142,9 @@
           "pwt": "PW (T)",
           "empty": "Keine Fertigkeiten. Ziehe eine Fertigkeit auf den Bogen.",
           "orphaned": "Talente ohne Fertigkeit",
-          "roll": "Würfeln"
+          "roll": "Würfeln",
+          "search": "Fertigkeiten und Talente suchen …",
+          "noResults": "Keine passenden Fertigkeiten oder Talente."
         },
         "Conditions": {
           "bloodied": "Angeschlagen"
