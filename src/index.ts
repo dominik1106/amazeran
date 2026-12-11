@@ -10,6 +10,8 @@ import { MeleeWeaponDataModel } from './system/data/melee-weapon';
 import { MeleeWeaponSheet } from './system/sheets/melee-weapon';
 import { RangedWeaponDataModel } from './system/data/ranged-weapon';
 import { RangedWeaponSheet } from './system/sheets/ranged-weapon';
+import { ArmorDataModel } from './system/data/armor';
+import { ArmorSheet } from './system/sheets/armor';
 import { ITEM_ICONS } from './system/config/item-types';
 
 Hooks.once('init', () => {
@@ -67,5 +69,13 @@ Hooks.once('init', () => {
     types: ['rangedWeapon'],
     makeDefault: true,
     label: 'Amazeran Ranged Weapon Sheet',
+  });
+
+  CONFIG.Item.dataModels.armor = ArmorDataModel;
+
+  foundry.documents.collections.Items.registerSheet('amazeran', ArmorSheet, {
+    types: ['armor'],
+    makeDefault: true,
+    label: 'Amazeran Armor Sheet',
   });
 });

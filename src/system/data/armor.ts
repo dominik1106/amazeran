@@ -1,0 +1,31 @@
+import { makeProtectionField } from './fields/protection';
+import { PhysicalItemModel, physicalItemFields } from './physical-item';
+
+const { NumberField } = foundry.data.fields;
+
+const defineSchema = () => ({
+  ...physicalItemFields(),
+  protection: makeProtectionField(),
+  /** BE ("Belastung"). */
+  encumbrance: new NumberField({
+    required: true,
+    nullable: false,
+    integer: true,
+    initial: 0,
+    min: 0,
+  }),
+});
+
+export type ArmorSchema = ReturnType<typeof defineSchema>;
+
+/** A piece of armor ("Rüstung"). */
+export class ArmorDataModel extends PhysicalItemModel<ArmorSchema> {
+  static override LOCALIZATION_PREFIXES = [
+    ...PhysicalItemModel.LOCALIZATION_PREFIXES,
+    'AMAZERAN.Armor',
+  ];
+
+  static override defineSchema() {
+    return defineSchema();
+  }
+}

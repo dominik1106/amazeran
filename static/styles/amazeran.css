@@ -493,3 +493,10 @@
     color: var(--color-form-hint);
   }
 }
+
+/* Armor sheet: zone icons in the RS labels, fixed width so the names line up. */
+.amazeran.sheet.item.armor .zone-icon {
+  width: 1.25em;
+  text-align: center;
+  color: var(--color-text-subtle);
+}

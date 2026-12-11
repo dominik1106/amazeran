@@ -1,5 +1,6 @@
 import type { CharacterDataModel } from '../system/data/character';
 import type { MeleeWeaponDataModel } from '../system/data/melee-weapon';
+import type { ArmorDataModel } from '../system/data/armor';
 import type { RangedWeaponDataModel } from '../system/data/ranged-weapon';
 import type { MiscItemModel } from '../system/data/misc-item';
 import type { SkillDataModel } from '../system/data/skill';
@@ -19,6 +20,7 @@ declare module 'fvtt-types/configuration' {
       talent: typeof TalentDataModel;
       meleeWeapon: typeof MeleeWeaponDataModel;
       rangedWeapon: typeof RangedWeaponDataModel;
+      armor: typeof ArmorDataModel;
     };
   }
 }

@@ -1,0 +1,21 @@
+<div class="standard-form">
+    {{formGroup fields.name value=document.name localize=true}}
+    <fieldset>
+        <legend>{{localize "AMAZERAN.Armor.FIELDS.protection.label"}}</legend>
+        {{#each systemFields.protection.fields as |field key|}}
+        {{!-- Built by hand instead of formGroup so the label can carry the zone icon. --}}
+        <div class="form-group">
+            <label for="{{@root.rootId}}-protection-{{key}}">
+                <i class="zone-icon {{lookup (lookup @root.hitZones key) "icon"}}" inert></i>
+                {{localize field.label}}
+            </label>
+            <div class="form-fields">
+                {{formInput field value=(lookup @root.system.protection key) name=(concat "system.protection." key) id=(concat @root.rootId "-protection-" key)}}
+            </div>
+        </div>
+        {{/each}}
+    </fieldset>
+    {{formGroup systemFields.encumbrance value=system.encumbrance name="system.encumbrance" localize=true}}
+    <hr>
+    {{> "systems/amazeran/templates/item/parts/physical.hbs"}}
+</div>

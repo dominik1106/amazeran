@@ -60,7 +60,7 @@ export const HIT_ZONES = {
     icon: 'fa-solid fa-person',
     roll: null,
     attribute: 'KO',
-    effect: null,
+    effect: 'AMAZERAN.HitZone.Effect.stunned',
   },
 } as const satisfies Record<string, HitZone>;
 

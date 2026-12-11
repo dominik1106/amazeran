@@ -8,7 +8,8 @@
       "skill": "Fertigkeit",
       "talent": "Talent",
       "meleeWeapon": "Nahkampfwaffe",
-      "rangedWeapon": "Fernkampfwaffe"
+      "rangedWeapon": "Fernkampfwaffe",
+      "armor": "Rüstung"
     }
   },
   "AMAZERAN": {
@@ -109,6 +110,12 @@
     "RangedWeapon": {
       "FIELDS": {
         "drawTime": { "label": "Ladezeit" }
+      }
+    },
+    "Armor": {
+      "FIELDS": {
+        "protection": { "label": "Rüstungsschutz (RS)" },
+        "encumbrance": { "label": "Belastung (BE)" }
       }
     },
     "Skill": {
