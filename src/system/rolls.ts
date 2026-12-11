@@ -14,6 +14,8 @@ export type CheckOptions = {
   label: string;
   /** The check value without a talent, e.g. a skill's PW or 2 × an attribute. */
   pw: number;
+  /** Where the PW comes from, shown in the dialog instead of "Probenwert (PW)", e.g. "Konstitution × 2". */
+  pwLabel?: string;
   /** The check value with any of the `talents`; without it no talent is offered. */
   pwt?: number;
   /** Talents the player can choose from (all give `pwt`). */
@@ -22,6 +24,8 @@ export type CheckOptions = {
   defaults?: CheckConfigData;
   /** Skip the dialog (e.g. shift-click) and roll with the defaults. */
   fastForward?: boolean;
+  /** Extra notes for the chat flavor, shown first, e.g. how a random hit zone was rolled. */
+  details?: string[];
 };
 
 /** The user's current chat mode, if it is one that suits a roll. */
@@ -35,10 +39,12 @@ export async function rollCheck(
   {
     label,
     pw,
+    pwLabel,
     pwt,
     talents = [],
     defaults = {},
     fastForward = false,
+    details: extraDetails = [],
   }: CheckOptions,
 ) {
   const initial = new CheckConfig({
@@ -48,7 +54,7 @@ export async function rollCheck(
 
   const config = fastForward
     ? initial
-    : await CheckDialog.prompt({ label, pw, pwt, talents, config: initial });
+    : await CheckDialog.prompt({ label, pw, pwLabel, pwt, talents, config: initial });
   if (!config) return null; // dialog closed
 
   // Only a talent from the offered list counts; then the check uses the PW(T).
@@ -75,7 +81,7 @@ export async function rollCheck(
   // Without a difficulty there is nothing to compare against.
   const success = difficulty === null ? null : roll.total >= difficulty;
 
-  const details: string[] = [];
+  const details: string[] = [...extraDetails];
   if (talent) details.push(talent.label);
   if (difficulty !== null) {
     details.push(`${_loc('AMAZERAN.Roll.difficulty')} ${difficulty}`);

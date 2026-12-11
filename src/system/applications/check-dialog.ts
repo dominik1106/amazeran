@@ -41,7 +41,7 @@ const segmentOptions = (
 
 export type CheckDialogData = Pick<
   CheckOptions,
-  'label' | 'pw' | 'pwt' | 'talents'
+  'label' | 'pw' | 'pwLabel' | 'pwt' | 'talents'
 > & {
   /** Pre-filled options; the dialog edits this model and resolves with it. */
   config: CheckConfig;
@@ -116,7 +116,7 @@ export class CheckDialog extends HandlebarsApplicationMixin(ApplicationV2) {
     },
   ) {
     const context = await super._prepareContext(options);
-    const { config, label } = this.#data;
+    const { config, label, pwLabel } = this.#data;
     const talents = this.#talents;
     const talent = talents.find((t) => t.id === config.talent);
     const checkValue = this.#checkValue;
@@ -131,7 +131,9 @@ export class CheckDialog extends HandlebarsApplicationMixin(ApplicationV2) {
       summary: {
         talent: talent?.label,
         dice: `${config.diceCount}W20`,
-        valueLabel: talent ? 'AMAZERAN.Roll.pwt' : 'AMAZERAN.Roll.pw',
+        valueLabel: talent
+          ? _loc('AMAZERAN.Roll.pwt')
+          : (pwLabel ?? _loc('AMAZERAN.Roll.pw')),
         checkValue,
         // Only the modifiers that are set; negative ones are highlighted.
         modifiers: [

@@ -41,6 +41,28 @@
       "success": "Gelungen",
       "failure": "Misslungen"
     },
+    "HitZone": {
+      "head": "Kopf",
+      "chest": "Brust",
+      "belly": "Bauch",
+      "swordArm": "Schwertarm",
+      "shieldArm": "Schildarm",
+      "legs": "Beine",
+      "general": "Allgemein",
+      "roll": "W6:",
+      "check": "Wundschmerz ({zone})",
+      "woundThreshold": "WS* {total} (WS {ws} + RS {rs})",
+      "woundThresholdShort": "WS* {total}",
+      "legend": "Zahl: WS* (Wundschwelle + Rüstungsschutz der Zone)",
+      "random": "Zufällige Trefferzone (W6)",
+      "rolled": "Trefferzone W6: {result}",
+      "Effect": {
+        "fall": "Sturz: Das Opfer stürzt und liegt am Boden.",
+        "disarmed": "Entwaffnet: Die mit dieser Hand geführte Waffe fällt zu Boden.",
+        "organ": "Organtreffer: Das Opfer erleidet eine Zusatzwunde.",
+        "stunned": "Betäubt: wie allgemeiner Wundschmerz."
+      }
+    },
     "SkillCategory": {
       "melee": "Nahkampf",
       "ranged": "Fernkampf",
@@ -216,9 +238,15 @@
           "bloodied": "Angeschlagen"
         },
         "Combat": {
+          "woundPain": "Wundschmerz",
           "melee": "Nahkampfwaffen",
           "ranged": "Fernkampfwaffen",
           "name": "Name",
+          "hand": "Hand",
+          "mainHand": "Hauptwaffe",
+          "mainHandShort": "HW",
+          "offHand": "Nebenwaffe",
+          "offHandShort": "NW",
           "attack": "AT",
           "attackLong": "Attacke",
           "defense": "VT",

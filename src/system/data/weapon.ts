@@ -1,3 +1,4 @@
+import type { DataModelConfig } from 'fvtt-types/configuration';
 import { PhysicalItemModel, physicalItemFields } from './physical-item';
 
 const { NumberField, SchemaField, StringField } = foundry.data.fields;
@@ -41,4 +42,22 @@ export abstract class WeaponModel<
     'AMAZERAN.PhysicalItem',
     'AMAZERAN.Weapon',
   ];
+
+  /** Hands needed to wield the weapon; 2 = it takes main and off hand. */
+  get hands(): 1 | 2 {
+    return 1; // later: this.properties.has('twoHanded') ? 2 : 1
+  }
+}
+
+type ItemModels = DataModelConfig['Item'];
+
+/** 'meleeWeapon' | 'rangedWeapon' (and every future type built on WeaponModel) */
+export type WeaponType = {
+  [K in keyof ItemModels]: InstanceType<ItemModels[K]> extends WeaponModel<any> ? K : never;
+}[keyof ItemModels];
+
+export type WeaponItem = Item.Stored<WeaponType>;
+
+export function isWeapon(item: Item.Stored): item is WeaponItem {
+  return item.system instanceof WeaponModel;
 }

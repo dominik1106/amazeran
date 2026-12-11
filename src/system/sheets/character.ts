@@ -3,6 +3,8 @@ import type { DeepPartial } from 'fvtt-types/utils';
 import { prepareAttributes } from './attributes';
 import { isPhysicalItem } from '../data/physical-item';
 import { ITEM_ICONS } from '../config/item-types';
+import { prepareHitZones } from './hit-zones';
+import { isHitZoneKey } from '../config/hit-zones';
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -23,6 +25,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       editItem: CharacterSheet.#onEditItem,
       deleteItem: CharacterSheet.#onDeleteItem,
       rollCheck: CharacterSheet.#onRollCheck,
+      toggleHand: CharacterSheet.#onToggleHand,
     },
   } satisfies foundry.applications.sheets.ActorSheetV2.DefaultOptions;
 
@@ -67,6 +70,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       system: this.actor.system,
       systemFields: this.actor.system.schema.fields,
       itemIcons: ITEM_ICONS,
+      hitZones: prepareHitZones(this.actor.system.woundThresholds),
       attributes: prepareAttributes(
         this.actor.system.schema.fields.attributes.fields,
         this.actor.system.attributes,
@@ -144,6 +148,25 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     await this.#itemFromTarget(target)?.deleteDialog();
   }
 
+  /** Hand buttons in the weapon tables: equip in that hand, or unequip if it is already there. */
+  static async #onToggleHand(
+    this: CharacterSheet,
+    _event: PointerEvent,
+    target: HTMLElement,
+  ) {
+    const { slot } = target.dataset;
+    const itemId =
+      target.closest<HTMLElement>('[data-item-id]')?.dataset.itemId;
+    if (!itemId || (slot !== 'main' && slot !== 'off')) return;
+    const system = this.actor.system;
+    const weapon = [...system.meleeWeapons, ...system.rangedWeapons].find(
+      (w) => w.itemId === itemId,
+    );
+    if (!weapon) return;
+    const held = weapon.hand === slot || weapon.hand === 'both';
+    await (held ? system.unequip(itemId) : system.equip(itemId, slot));
+  }
+
   static async #onRollCheck(
     this: CharacterSheet,
     event: PointerEvent,
@@ -162,6 +185,12 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         return;
       case 'skill':
         if (itemId) await system.rollSkill(itemId, { fastForward });
+        return;
+      case 'woundPain':
+        if (isHitZoneKey(key)) await system.rollWoundPain(key, { fastForward });
+        return;
+      case 'woundPainRandom':
+        await system.rollRandomWoundPain({ fastForward });
         return;
     }
   }
