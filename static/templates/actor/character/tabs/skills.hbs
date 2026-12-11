@@ -1,4 +1,4 @@
-<section class="tab {{tab.cssClass}}" data-group="primary" data-tab="skills">
+<section class="tab standard-form {{tab.cssClass}}" data-group="primary" data-tab="skills">
   <search class="skill-search-bar">
     <i class="fa-solid fa-magnifying-glass" inert></i>
     <input type="search" class="skill-search" autocomplete="off"
@@ -30,14 +30,14 @@
         </td>
         <td>{{skill.name}}</td>
         {{!-- <td>{{#each skill.check}}{{this}}{{#unless @last}}/{{/unless}}{{/each}}</td> --}}
-        <td>{{#each skill.talents}}{{this.name}}{{#unless @last}},{{/unless}}{{/each}}</td>
+        <td>{{#each skill.talents}}{{this.name}}{{#unless @last}}, {{/unless}}{{/each}}</td>
         <td>{{skill.base}}</td>
         <td>{{skill.fw}}</td>
         <td>{{skill.pw}}</td>
         <td>{{skill.pwt}}</td>
         <td class="controls">
-          <button type="button" class="icon fa-solid fa-pen" data-action="editItem"></button>
-          <button type="button" class="icon fa-solid fa-trash" data-action="deleteItem"></button>
+          <button type="button" class="inline-control icon fa-solid fa-pen" data-action="editItem"></button>
+          <button type="button" class="inline-control icon fa-solid fa-trash" data-action="deleteItem"></button>
         </td>
       </tr>
       {{else}}
@@ -56,11 +56,19 @@
   {{#if system.orphanedTalents.length}}
   <fieldset>
     <legend>{{localize "AMAZERAN.Character.Sheet.Skills.orphaned"}}</legend>
-    <ul>
+    <ul class="plain orphaned-talents">
       {{#each system.orphanedTalents as |talent|}}
       <li data-item-id="{{talent.itemId}}">
         <a data-action="editItem">{{talent.name}}</a>
-        <button type="button" class="icon fa-solid fa-trash" data-action="deleteItem"></button>
+        <span class="orphan-target">
+          <i class="fa-solid fa-arrow-right" inert></i>
+          {{#if talent.skill}}
+          <em>{{talent.skill}}</em> ({{localize "AMAZERAN.Character.Sheet.Skills.orphanMissing"}})
+          {{else}}
+          {{localize "AMAZERAN.Character.Sheet.Skills.orphanUnassigned"}}
+          {{/if}}
+        </span>
+        <button type="button" class="inline-control icon fa-solid fa-trash" data-action="deleteItem"></button>
       </li>
       {{/each}}
     </ul>

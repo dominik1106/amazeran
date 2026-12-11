@@ -2,10 +2,15 @@
   /* Size of the portrait in the header; change it here only. */
   --portrait-size: 5rem;
 
+  /* Space between header, tab bar and the open tab (hidden tabs take no gap). */
+  .window-content {
+    gap: var(--spacer-16);
+  }
+
   .sheet-header {
     display: flex;
     /* align-items: center; */
-    gap: 0.75rem;
+    gap: var(--spacer-16);
 
     > div {
       flex: 1;
@@ -43,6 +48,18 @@
     tr.search-empty {
       background: none;
       text-align: center;
+      color: var(--color-text-subtle);
+    }
+  }
+
+  /* Talents whose skill is missing: name, then the skill it asks for (muted). */
+  .orphaned-talents li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    .orphan-target {
+      flex: 1;
       color: var(--color-text-subtle);
     }
   }

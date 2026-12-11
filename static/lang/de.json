@@ -141,7 +141,9 @@
           "pw": "PW",
           "pwt": "PW (T)",
           "empty": "Keine Fertigkeiten. Ziehe eine Fertigkeit auf den Bogen.",
-          "orphaned": "Talente ohne Fertigkeit",
+          "orphaned": "Talente ohne passende Fertigkeit",
+          "orphanMissing": "fehlt",
+          "orphanUnassigned": "keine Fertigkeit zugewiesen",
           "roll": "Würfeln",
           "search": "Fertigkeiten und Talente suchen …",
           "noResults": "Keine passenden Fertigkeiten oder Talente."

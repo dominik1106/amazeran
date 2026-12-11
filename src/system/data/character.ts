@@ -9,6 +9,8 @@ type CharacterInitialized =
   foundry.data.fields.SchemaField.InitializedData<CharacterSchema>;
 
 type DerivedTalent = { itemId: string; name: string };
+/** A talent whose skill is not on the character; `skill` is what it asks for ('' = none set). */
+type OrphanedTalent = DerivedTalent & { skill: string };
 type DerivedSkill = {
   itemId: string;
   name: string;
@@ -33,7 +35,7 @@ type CharacterDerivedData = {
     bloodied: boolean;
   };
   skills: DerivedSkill[];
-  orphanedTalents: DerivedTalent[];
+  orphanedTalents: OrphanedTalent[];
 };
 
 const defineSchema = () => ({
@@ -112,7 +114,7 @@ export class CharacterDataModel extends foundry.abstract.TypeDataModel<
     const skillNames = new Set(skills.map((s) => s.name));
     this.orphanedTalents = talents
       .filter((t) => !skillNames.has(t.system.skill))
-      .map((t) => ({ itemId: t.id, name: t.name }));
+      .map((t) => ({ itemId: t.id, name: t.name, skill: t.system.skill }));
   }
 
   async rollSkill(itemId: string, { fastForward = false } = {}) {
