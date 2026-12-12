@@ -1,16 +1,16 @@
-import { CharacterDataModel } from './actors/character/character.data';
+import { CharacterData } from './actors/character/character.data';
 import { CharacterSheet } from './actors/character/character.sheet';
-import { SkillDataModel } from './items/skill/skill.data';
+import { SkillData } from './items/skill/skill.data';
 import { SkillSheet } from './items/skill/skill.sheet';
-import { TalentDataModel } from './items/talent/talent.data';
+import { TalentData } from './items/talent/talent.data';
 import { TalentSheet } from './items/talent/talent.sheet';
-import { MiscItemModel } from './items/misc/misc.data';
+import { MiscItemData } from './items/misc/misc.data';
 import { MiscItemSheet } from './items/misc/misc.sheet';
-import { MeleeWeaponDataModel } from './items/melee-weapon/melee-weapon.data';
+import { MeleeWeaponData } from './items/melee-weapon/melee-weapon.data';
 import { MeleeWeaponSheet } from './items/melee-weapon/melee-weapon.sheet';
-import { RangedWeaponDataModel } from './items/ranged-weapon/ranged-weapon.data';
+import { RangedWeaponData } from './items/ranged-weapon/ranged-weapon.data';
 import { RangedWeaponSheet } from './items/ranged-weapon/ranged-weapon.sheet';
-import { ArmorDataModel } from './items/armor/armor.data';
+import { ArmorData } from './items/armor/armor.data';
 import { ArmorSheet } from './items/armor/armor.sheet';
 import { ITEM_ICONS } from './config/item-types.config';
 
@@ -19,7 +19,7 @@ Hooks.once('init', () => {
 
   Object.assign(CONFIG.Item.typeIcons, ITEM_ICONS);
 
-  CONFIG.Actor.dataModels.character = CharacterDataModel;
+  CONFIG.Actor.dataModels.character = CharacterData;
 
   foundry.documents.collections.Actors.registerSheet(
     'amazeran',
@@ -31,7 +31,7 @@ Hooks.once('init', () => {
     },
   );
 
-  CONFIG.Item.dataModels.skill = SkillDataModel;
+  CONFIG.Item.dataModels.skill = SkillData;
 
   foundry.documents.collections.Items.registerSheet('amazeran', SkillSheet, {
     types: ['skill'],
@@ -39,7 +39,7 @@ Hooks.once('init', () => {
     label: 'Amazeran Skill Sheet',
   });
 
-  CONFIG.Item.dataModels.talent = TalentDataModel;
+  CONFIG.Item.dataModels.talent = TalentData;
 
   foundry.documents.collections.Items.registerSheet('amazeran', TalentSheet, {
     types: ['talent'],
@@ -47,7 +47,7 @@ Hooks.once('init', () => {
     label: 'Amazeran Talent Sheet',
   });
 
-  CONFIG.Item.dataModels.misc = MiscItemModel;
+  CONFIG.Item.dataModels.misc = MiscItemData;
 
   foundry.documents.collections.Items.registerSheet('amazeran', MiscItemSheet, {
     types: ['misc'],
@@ -55,7 +55,7 @@ Hooks.once('init', () => {
     label: 'Amazeran Misc Item Sheet',
   });
 
-  CONFIG.Item.dataModels.meleeWeapon = MeleeWeaponDataModel;
+  CONFIG.Item.dataModels.meleeWeapon = MeleeWeaponData;
 
   foundry.documents.collections.Items.registerSheet('amazeran', MeleeWeaponSheet, {
     types: ['meleeWeapon'],
@@ -63,7 +63,7 @@ Hooks.once('init', () => {
     label: 'Amazeran Melee Weapon Sheet',
   });
 
-  CONFIG.Item.dataModels.rangedWeapon = RangedWeaponDataModel;
+  CONFIG.Item.dataModels.rangedWeapon = RangedWeaponData;
 
   foundry.documents.collections.Items.registerSheet('amazeran', RangedWeaponSheet, {
     types: ['rangedWeapon'],
@@ -71,7 +71,7 @@ Hooks.once('init', () => {
     label: 'Amazeran Ranged Weapon Sheet',
   });
 
-  CONFIG.Item.dataModels.armor = ArmorDataModel;
+  CONFIG.Item.dataModels.armor = ArmorData;
 
   foundry.documents.collections.Items.registerSheet('amazeran', ArmorSheet, {
     types: ['armor'],

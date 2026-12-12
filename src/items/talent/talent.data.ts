@@ -12,7 +12,7 @@ const defineSchema = () => ({
 
 export type TalentSchema = ReturnType<typeof defineSchema>;
 
-export class TalentDataModel extends foundry.abstract.TypeDataModel<
+export class TalentData extends foundry.abstract.TypeDataModel<
   TalentSchema,
   Item.Implementation
 > {

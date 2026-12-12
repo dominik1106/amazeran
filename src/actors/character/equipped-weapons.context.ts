@@ -1,5 +1,5 @@
 import type {
-  CharacterDataModel,
+  CharacterData,
   DerivedMeleeWeapon,
   DerivedRangedWeapon,
 } from './character.data';
@@ -27,7 +27,7 @@ const statsOf = (weapon: DerivedWeapon): Stat[] => [
  * Cards for the equipped weapons in the combat tab: NW then HW, each with its weapon or empty;
  * a two-handed weapon is a single 'both' card instead.
  */
-export function prepareEquippedWeapons(system: CharacterDataModel) {
+export function prepareEquippedWeapons(system: CharacterData) {
   const weapons: DerivedWeapon[] = [...system.meleeWeapons, ...system.rangedWeapons];
   const card = (
     slot: 'main' | 'off' | 'both',

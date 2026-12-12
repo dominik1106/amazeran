@@ -127,7 +127,7 @@ const defineSchema = () => ({
 
 export type CharacterSchema = ReturnType<typeof defineSchema>;
 
-export class CharacterDataModel extends foundry.abstract.TypeDataModel<
+export class CharacterData extends foundry.abstract.TypeDataModel<
   CharacterSchema,
   Actor.Implementation,
   {},

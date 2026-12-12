@@ -1,4 +1,4 @@
-import { WeaponModel, intField, weaponFields } from '../weapon/weapon.data';
+import { WeaponData, intField, weaponFields } from '../weapon/weapon.data';
 
 const defineSchema = () => ({
   ...weaponFields(),
@@ -7,9 +7,9 @@ const defineSchema = () => ({
 
 export type RangedWeaponSchema = ReturnType<typeof defineSchema>;
 
-export class RangedWeaponDataModel extends WeaponModel<RangedWeaponSchema> {
+export class RangedWeaponData extends WeaponData<RangedWeaponSchema> {
   static override LOCALIZATION_PREFIXES = [
-    ...WeaponModel.LOCALIZATION_PREFIXES,
+    ...WeaponData.LOCALIZATION_PREFIXES,
     'AMAZERAN.RangedWeapon',
   ];
 

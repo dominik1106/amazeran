@@ -1,5 +1,5 @@
 import {
-  WeaponModel,
+  WeaponData,
   intField,
   weaponFields,
   weaponModifierFields,
@@ -17,7 +17,7 @@ const defineSchema = () => ({
 
 export type MeleeWeaponSchema = ReturnType<typeof defineSchema>;
 
-export class MeleeWeaponDataModel extends WeaponModel<MeleeWeaponSchema> {
+export class MeleeWeaponData extends WeaponData<MeleeWeaponSchema> {
   static override defineSchema() {
     return defineSchema();
   }

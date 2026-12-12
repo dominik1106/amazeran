@@ -29,7 +29,7 @@ const defineSchema = () => ({
 
 export type SkillSchema = ReturnType<typeof defineSchema>;
 
-export class SkillDataModel extends foundry.abstract.TypeDataModel<
+export class SkillData extends foundry.abstract.TypeDataModel<
   SkillSchema,
   Item.Implementation
 > {

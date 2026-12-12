@@ -1,5 +1,5 @@
 import type { DataModelConfig } from 'fvtt-types/configuration';
-import { PhysicalItemModel, physicalItemFields } from '../physical/physical.data';
+import { PhysicalItemData, physicalItemFields } from '../physical/physical.data';
 
 const { NumberField, SchemaField, StringField } = foundry.data.fields;
 
@@ -35,9 +35,9 @@ export const weaponFields = () => ({
 export type WeaponSchema = ReturnType<typeof weaponFields>;
 
 /** Shared logic for weapons. Abstract: never registered as an item type itself. */
-export abstract class WeaponModel<
+export abstract class WeaponData<
   S extends WeaponSchema = WeaponSchema,
-> extends PhysicalItemModel<S> {
+> extends PhysicalItemData<S> {
   static override LOCALIZATION_PREFIXES = [
     'AMAZERAN.PhysicalItem',
     'AMAZERAN.Weapon',
@@ -51,13 +51,13 @@ export abstract class WeaponModel<
 
 type ItemModels = DataModelConfig['Item'];
 
-/** 'meleeWeapon' | 'rangedWeapon' (and every future type built on WeaponModel) */
+/** 'meleeWeapon' | 'rangedWeapon' (and every future type built on WeaponData) */
 export type WeaponType = {
-  [K in keyof ItemModels]: InstanceType<ItemModels[K]> extends WeaponModel<any> ? K : never;
+  [K in keyof ItemModels]: InstanceType<ItemModels[K]> extends WeaponData<any> ? K : never;
 }[keyof ItemModels];
 
 export type WeaponItem = Item.Stored<WeaponType>;
 
 export function isWeapon(item: Item.Stored): item is WeaponItem {
-  return item.system instanceof WeaponModel;
+  return item.system instanceof WeaponData;
 }

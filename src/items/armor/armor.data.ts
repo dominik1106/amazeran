@@ -1,5 +1,5 @@
 import { makeProtectionField } from './protection.fields';
-import { PhysicalItemModel, physicalItemFields } from '../physical/physical.data';
+import { PhysicalItemData, physicalItemFields } from '../physical/physical.data';
 
 const { BooleanField, NumberField } = foundry.data.fields;
 
@@ -21,9 +21,9 @@ const defineSchema = () => ({
 export type ArmorSchema = ReturnType<typeof defineSchema>;
 
 /** A piece of armor ("Rüstung"). */
-export class ArmorDataModel extends PhysicalItemModel<ArmorSchema> {
+export class ArmorData extends PhysicalItemData<ArmorSchema> {
   static override LOCALIZATION_PREFIXES = [
-    ...PhysicalItemModel.LOCALIZATION_PREFIXES,
+    ...PhysicalItemData.LOCALIZATION_PREFIXES,
     'AMAZERAN.Armor',
   ];
 
