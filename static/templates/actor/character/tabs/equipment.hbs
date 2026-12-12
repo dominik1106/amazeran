@@ -1,0 +1,166 @@
+<section class="tab scrollable standard-form {{tab.cssClass}}" data-group="primary" data-tab="equipment">
+  <fieldset>
+    <legend>{{localize "AMAZERAN.Character.Sheet.Combat.melee"}}</legend>
+    <table class="weapons">
+      <thead>
+        <tr>
+          <th class="hand" data-tooltip="AMAZERAN.Character.Sheet.Combat.offHand">{{localize "AMAZERAN.Character.Sheet.Combat.offHandShort"}}</th>
+          <th class="hand" data-tooltip="AMAZERAN.Character.Sheet.Combat.mainHand">{{localize "AMAZERAN.Character.Sheet.Combat.mainHandShort"}}</th>
+          <th>{{localize "AMAZERAN.Character.Sheet.Combat.name"}}</th>
+          <th data-tooltip="AMAZERAN.Character.Sheet.Combat.attackLong">{{localize "AMAZERAN.Character.Sheet.Combat.attack"}}</th>
+          <th data-tooltip="AMAZERAN.Character.Sheet.Combat.defenseLong">{{localize "AMAZERAN.Character.Sheet.Combat.defense"}}</th>
+          <th data-tooltip="AMAZERAN.Character.Sheet.Combat.reachLong">{{localize "AMAZERAN.Character.Sheet.Combat.reach"}}</th>
+          <th data-tooltip="AMAZERAN.Character.Sheet.Combat.damageLong">{{localize "AMAZERAN.Character.Sheet.Combat.damage"}}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each system.meleeWeapons as |weapon|}}
+        <tr data-item-id="{{weapon.itemId}}">
+          <td class="hand">
+            <button type="button" class="inline-control icon fa-solid fa-hand fa-flip-horizontal hand-toggle" data-action="toggleHand" data-slot="off"
+              aria-pressed="{{#if (or (eq weapon.hand "off") (eq weapon.hand "both"))}}true{{else}}false{{/if}}"
+              data-tooltip="AMAZERAN.Character.Sheet.Combat.offHand"></button>
+          </td>
+          <td class="hand">
+            <button type="button" class="inline-control icon fa-solid fa-hand hand-toggle" data-action="toggleHand" data-slot="main"
+              aria-pressed="{{#if (or (eq weapon.hand "main") (eq weapon.hand "both"))}}true{{else}}false{{/if}}"
+              data-tooltip="AMAZERAN.Character.Sheet.Combat.mainHand"></button>
+          </td>
+          <td>{{weapon.name}}
+            {{#unless weapon.skillFound}}
+            <i class="fa-solid fa-triangle-exclamation skill-missing" data-tooltip="{{localize "AMAZERAN.Character.Sheet.Combat.skillMissing" skill=weapon.skill}}"></i>
+            {{/unless}}</td>
+          <td>{{weapon.attack}}</td>
+          <td>{{weapon.defense}}</td>
+          <td>{{weapon.reach}}</td>
+          <td>{{weapon.damage.label}}</td>
+          <td class="controls">
+            <button type="button" class="inline-control icon fa-solid fa-pen" data-action="editItem"></button>
+            <button type="button" class="inline-control icon fa-solid fa-trash" data-action="deleteItem"></button>
+          </td>
+        </tr>
+        {{else}}
+        <tr class="empty">
+          <td colspan="8">{{localize "AMAZERAN.Character.Sheet.Combat.none"}}</td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </fieldset>
+
+  <fieldset>
+    <legend>{{localize "AMAZERAN.Character.Sheet.Combat.ranged"}}</legend>
+    <table class="weapons">
+      <thead>
+        <tr>
+          <th class="hand" data-tooltip="AMAZERAN.Character.Sheet.Combat.offHand">{{localize "AMAZERAN.Character.Sheet.Combat.offHandShort"}}</th>
+          <th class="hand" data-tooltip="AMAZERAN.Character.Sheet.Combat.mainHand">{{localize "AMAZERAN.Character.Sheet.Combat.mainHandShort"}}</th>
+          <th>{{localize "AMAZERAN.Character.Sheet.Combat.name"}}</th>
+          <th data-tooltip="AMAZERAN.Character.Sheet.Combat.rangedAttackLong">{{localize "AMAZERAN.Character.Sheet.Combat.rangedAttack"}}</th>
+          <th data-tooltip="AMAZERAN.Character.Sheet.Combat.drawTimeLong">{{localize "AMAZERAN.Character.Sheet.Combat.drawTime"}}</th>
+          <th data-tooltip="AMAZERAN.Character.Sheet.Combat.reachLong">{{localize "AMAZERAN.Character.Sheet.Combat.reach"}}</th>
+          <th data-tooltip="AMAZERAN.Character.Sheet.Combat.damageLong">{{localize "AMAZERAN.Character.Sheet.Combat.damage"}}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each system.rangedWeapons as |weapon|}}
+        <tr data-item-id="{{weapon.itemId}}">
+          <td class="hand">
+            <button type="button" class="inline-control icon fa-solid fa-hand fa-flip-horizontal hand-toggle" data-action="toggleHand" data-slot="off"
+              aria-pressed="{{#if (or (eq weapon.hand "off") (eq weapon.hand "both"))}}true{{else}}false{{/if}}"
+              data-tooltip="AMAZERAN.Character.Sheet.Combat.offHand"></button>
+          </td>
+          <td class="hand">
+            <button type="button" class="inline-control icon fa-solid fa-hand hand-toggle" data-action="toggleHand" data-slot="main"
+              aria-pressed="{{#if (or (eq weapon.hand "main") (eq weapon.hand "both"))}}true{{else}}false{{/if}}"
+              data-tooltip="AMAZERAN.Character.Sheet.Combat.mainHand"></button>
+          </td>
+          <td>{{weapon.name}}
+            {{#unless weapon.skillFound}}
+            <i class="fa-solid fa-triangle-exclamation skill-missing" data-tooltip="{{localize "AMAZERAN.Character.Sheet.Combat.skillMissing" skill=weapon.skill}}"></i>
+            {{/unless}}</td>
+          <td>{{weapon.attack}}</td>
+          <td>{{weapon.drawTime}}</td>
+          <td>{{weapon.reach}}</td>
+          <td>{{weapon.damage.label}}</td>
+          <td class="controls">
+            <button type="button" class="inline-control icon fa-solid fa-pen" data-action="editItem"></button>
+            <button type="button" class="inline-control icon fa-solid fa-trash" data-action="deleteItem"></button>
+          </td>
+        </tr>
+        {{else}}
+        <tr class="empty">
+          <td colspan="8">{{localize "AMAZERAN.Character.Sheet.Combat.none"}}</td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </fieldset>
+
+  <fieldset>
+    <legend>{{localize "AMAZERAN.Character.Sheet.Combat.armor"}}</legend>
+    <table class="armor">
+      <thead>
+        <tr>
+          <th class="worn"></th>
+          <th>{{localize "AMAZERAN.Character.Sheet.Combat.name"}}</th>
+          {{#each @root.armorZones as |zone|}}
+          <th class="value" data-tooltip="{{zone.label}}">
+            <i class="{{zone.icon}}" inert></i>
+          </th>
+          {{/each}}
+          <th class="value" data-tooltip="AMAZERAN.Character.Sheet.Combat.encumbranceLong">{{localize "AMAZERAN.Character.Sheet.Combat.encumbrance"}}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {{!-- The natural WS first, so the table reads WS + RS of each piece = WS*. --}}
+        <tr class="base">
+          <td></td>
+          <td>{{localize "AMAZERAN.Character.Derived.woundThreshold"}}</td>
+          {{#each @root.armorZones as |zone|}}
+          <td class="value">{{zone.ws}}</td>
+          {{/each}}
+          <td></td>
+          <td></td>
+        </tr>
+        {{#each armor as |item|}}
+        <tr data-item-id="{{item.id}}" class="{{#unless item.system.worn}}not-worn{{/unless}}">
+          <td class="worn">
+            <button type="button" class="inline-control icon fa-solid fa-shirt worn-toggle" data-action="toggleWorn"
+              aria-pressed="{{item.system.worn}}" data-tooltip="AMAZERAN.Armor.FIELDS.worn.label"
+              aria-label="{{localize "AMAZERAN.Armor.FIELDS.worn.label"}}"></button>
+          </td>
+          <td>{{item.name}}</td>
+          {{#each @root.armorZones as |zone|}}
+          <td class="value">{{lookup item.system.protection zone.key}}</td>
+          {{/each}}
+          <td class="value">{{item.system.encumbrance}}</td>
+          <td class="controls">
+            <button type="button" class="inline-control icon fa-solid fa-pen" data-action="editItem"></button>
+            <button type="button" class="inline-control icon fa-solid fa-trash" data-action="deleteItem"></button>
+          </td>
+        </tr>
+        {{else}}
+        <tr class="empty">
+          {{!-- worn + name + zones + BE + controls --}}
+          <td colspan="11">{{localize "AMAZERAN.Character.Sheet.Combat.noArmor"}}</td>
+        </tr>
+        {{/each}}
+      </tbody>
+      <tfoot>
+        <tr data-tooltip="AMAZERAN.Character.Sheet.Combat.armorTotalHint">
+          <td></td>
+          <td>{{localize "AMAZERAN.Character.Sheet.Combat.armorTotal"}}</td>
+          {{#each @root.armorZones as |zone|}}
+          <td class="value">{{zone.total}}</td>
+          {{/each}}
+          <td class="value">{{system.derived.encumbrance}}</td>
+          <td></td>
+        </tr>
+      </tfoot>
+    </table>
+  </fieldset>
+</section>

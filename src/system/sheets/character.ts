@@ -4,7 +4,9 @@ import { prepareAttributes } from './attributes';
 import { isPhysicalItem } from '../data/physical-item';
 import { ITEM_ICONS } from '../config/item-types';
 import { prepareHitZones } from './hit-zones';
-import { isHitZoneKey } from '../config/hit-zones';
+import { prepareEquippedWeapons } from './equipped-weapons';
+import { HIT_ZONES, isHitZoneKey } from '../config/hit-zones';
+import { PROTECTION_KEYS } from '../data/fields/protection';
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -26,6 +28,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       deleteItem: CharacterSheet.#onDeleteItem,
       rollCheck: CharacterSheet.#onRollCheck,
       toggleHand: CharacterSheet.#onToggleHand,
+      toggleWorn: CharacterSheet.#onToggleWorn,
     },
   } satisfies foundry.applications.sheets.ActorSheetV2.DefaultOptions;
 
@@ -35,12 +38,13 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     tabs: { template: 'templates/generic/tab-navigation.hbs' },
 
     // tabs
-    attributes: { template: `${TEMPLATES}/tabs/attributes.hbs` },
-    skills: { template: `${TEMPLATES}/tabs/skills.hbs` },
-    supernatural: { template: `${TEMPLATES}/tabs/supernatural.hbs` },
-    combat: { template: `${TEMPLATES}/tabs/combat.hbs` },
-    inventory: { template: `${TEMPLATES}/tabs/inventory.hbs` },
-    notes: { template: `${TEMPLATES}/tabs/notes.hbs` },
+    attributes: { template: `${TEMPLATES}/tabs/attributes.hbs`, scrollable: [''] },
+    skills: { template: `${TEMPLATES}/tabs/skills.hbs`, scrollable: [''] },
+    supernatural: { template: `${TEMPLATES}/tabs/supernatural.hbs`, scrollable: [''] },
+    combat: { template: `${TEMPLATES}/tabs/combat.hbs`, scrollable: [''] },
+    equipment: { template: `${TEMPLATES}/tabs/equipment.hbs`, scrollable: [''] },
+    inventory: { template: `${TEMPLATES}/tabs/inventory.hbs`, scrollable: [''] },
+    notes: { template: `${TEMPLATES}/tabs/notes.hbs`, scrollable: [''] },
   };
 
   static override TABS = {
@@ -50,6 +54,7 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
         { id: 'skills' },
         { id: 'supernatural' },
         { id: 'combat' },
+        { id: 'equipment' },
         { id: 'inventory' },
         { id: 'notes' },
       ],
@@ -71,11 +76,20 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
       systemFields: this.actor.system.schema.fields,
       itemIcons: ITEM_ICONS,
       hitZones: prepareHitZones(this.actor.system.woundThresholds),
+      equippedWeapons: prepareEquippedWeapons(this.actor.system),
       attributes: prepareAttributes(
         this.actor.system.schema.fields.attributes.fields,
         this.actor.system.attributes,
       ),
       inventory: this.actor.items.filter(isPhysicalItem),
+      armor: this.actor.itemTypes.armor,
+      // Columns of the armor table, in the same order as on the armor sheet.
+      armorZones: PROTECTION_KEYS.map((key) => ({
+        key,
+        icon: HIT_ZONES[key].icon,
+        label: HIT_ZONES[key].label,
+        ...this.actor.system.woundThresholds[key],
+      })),
     };
   }
 
@@ -165,6 +179,17 @@ export class CharacterSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     if (!weapon) return;
     const held = weapon.hand === slot || weapon.hand === 'both';
     await (held ? system.unequip(itemId) : system.equip(itemId, slot));
+  }
+
+  /** Shirt button in the armor table: put it on or take it off. */
+  static async #onToggleWorn(
+    this: CharacterSheet,
+    _event: PointerEvent,
+    target: HTMLElement,
+  ) {
+    const item = this.#itemFromTarget(target);
+    if (item?.type !== 'armor') return;
+    await item.update({ system: { worn: !item.system.worn } });
   }
 
   static async #onRollCheck(

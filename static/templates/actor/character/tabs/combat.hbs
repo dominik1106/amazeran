@@ -1,4 +1,4 @@
-<section class="tab standard-form {{tab.cssClass}}" data-group="primary" data-tab="combat">
+<section class="tab scrollable standard-form {{tab.cssClass}}" data-group="primary" data-tab="combat">
   <fieldset class="wound-pain">
     <legend>{{localize "AMAZERAN.Character.Sheet.Combat.woundPain"}}</legend>
     {{!-- The icon sits in its own <i>: a Font Awesome class on the button would draw the number in the icon font. --}}
@@ -22,103 +22,35 @@
     </div>
   </fieldset>
 
-  <fieldset>
-    <legend>{{localize "AMAZERAN.Character.Sheet.Combat.melee"}}</legend>
-    <table class="weapons">
-      <thead>
-        <tr>
-          <th class="hand" data-tooltip="AMAZERAN.Character.Sheet.Combat.offHand">{{localize "AMAZERAN.Character.Sheet.Combat.offHandShort"}}</th>
-          <th class="hand" data-tooltip="AMAZERAN.Character.Sheet.Combat.mainHand">{{localize "AMAZERAN.Character.Sheet.Combat.mainHandShort"}}</th>
-          <th>{{localize "AMAZERAN.Character.Sheet.Combat.name"}}</th>
-          <th data-tooltip="AMAZERAN.Character.Sheet.Combat.attackLong">{{localize "AMAZERAN.Character.Sheet.Combat.attack"}}</th>
-          <th data-tooltip="AMAZERAN.Character.Sheet.Combat.defenseLong">{{localize "AMAZERAN.Character.Sheet.Combat.defense"}}</th>
-          <th data-tooltip="AMAZERAN.Character.Sheet.Combat.reachLong">{{localize "AMAZERAN.Character.Sheet.Combat.reach"}}</th>
-          <th data-tooltip="AMAZERAN.Character.Sheet.Combat.damageLong">{{localize "AMAZERAN.Character.Sheet.Combat.damage"}}</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        {{#each system.meleeWeapons as |weapon|}}
-        <tr data-item-id="{{weapon.itemId}}">
-          <td class="hand">
-            <button type="button" class="inline-control icon fa-solid fa-hand fa-flip-horizontal hand-toggle" data-action="toggleHand" data-slot="off"
-              aria-pressed="{{#if (or (eq weapon.hand "off") (eq weapon.hand "both"))}}true{{else}}false{{/if}}"
-              data-tooltip="AMAZERAN.Character.Sheet.Combat.offHand"></button>
-          </td>
-          <td class="hand">
-            <button type="button" class="inline-control icon fa-solid fa-hand hand-toggle" data-action="toggleHand" data-slot="main"
-              aria-pressed="{{#if (or (eq weapon.hand "main") (eq weapon.hand "both"))}}true{{else}}false{{/if}}"
-              data-tooltip="AMAZERAN.Character.Sheet.Combat.mainHand"></button>
-          </td>
-          <td>{{weapon.name}}
-            {{#unless weapon.skillFound}}
-            <i class="fa-solid fa-triangle-exclamation skill-missing" data-tooltip="{{localize "AMAZERAN.Character.Sheet.Combat.skillMissing" skill=weapon.skill}}"></i>
-            {{/unless}}</td>
-          <td>{{weapon.attack}}</td>
-          <td>{{weapon.defense}}</td>
-          <td>{{weapon.reach}}</td>
-          <td>{{weapon.damage.label}}</td>
-          <td class="controls">
-            <button type="button" class="inline-control icon fa-solid fa-pen" data-action="editItem"></button>
-            <button type="button" class="inline-control icon fa-solid fa-trash" data-action="deleteItem"></button>
-          </td>
-        </tr>
+  <fieldset class="equipped">
+    <legend>{{localize "AMAZERAN.Character.Sheet.Combat.equipped"}}</legend>
+    {{!-- NW left, HW right, as in the tables; a two-handed weapon is one card across both. --}}
+    <div class="equipped-weapons">
+      {{#each equippedWeapons as |card|}}
+      <div class="weapon-card {{card.slot}}" {{#if card.weapon}}data-item-id="{{card.weapon.itemId}}"{{/if}}>
+        <div class="slot">
+          <i class="{{card.icon}}" inert></i>
+          {{localize card.label}}
+        </div>
+        {{#if card.weapon}}
+        <div class="name">{{card.weapon.name}}
+          {{#unless card.weapon.skillFound}}
+          <i class="fa-solid fa-triangle-exclamation skill-missing" data-tooltip="{{localize "AMAZERAN.Character.Sheet.Combat.skillMissing" skill=card.weapon.skill}}"></i>
+          {{/unless}}
+        </div>
+        <div class="stats">
+          {{#each card.stats as |stat|}}
+          <div class="stat" data-tooltip="{{stat.tooltip}}">
+            <span class="label">{{localize stat.label}}</span>
+            <span class="value">{{stat.value}}</span>
+          </div>
+          {{/each}}
+        </div>
         {{else}}
-        <tr class="empty">
-          <td colspan="8">{{localize "AMAZERAN.Character.Sheet.Combat.none"}}</td>
-        </tr>
-        {{/each}}
-      </tbody>
-    </table>
-  </fieldset>
-
-  <fieldset>
-    <legend>{{localize "AMAZERAN.Character.Sheet.Combat.ranged"}}</legend>
-    <table class="weapons">
-      <thead>
-        <tr>
-          <th class="hand" data-tooltip="AMAZERAN.Character.Sheet.Combat.offHand">{{localize "AMAZERAN.Character.Sheet.Combat.offHandShort"}}</th>
-          <th class="hand" data-tooltip="AMAZERAN.Character.Sheet.Combat.mainHand">{{localize "AMAZERAN.Character.Sheet.Combat.mainHandShort"}}</th>
-          <th>{{localize "AMAZERAN.Character.Sheet.Combat.name"}}</th>
-          <th data-tooltip="AMAZERAN.Character.Sheet.Combat.rangedAttackLong">{{localize "AMAZERAN.Character.Sheet.Combat.rangedAttack"}}</th>
-          <th data-tooltip="AMAZERAN.Character.Sheet.Combat.drawTimeLong">{{localize "AMAZERAN.Character.Sheet.Combat.drawTime"}}</th>
-          <th data-tooltip="AMAZERAN.Character.Sheet.Combat.reachLong">{{localize "AMAZERAN.Character.Sheet.Combat.reach"}}</th>
-          <th data-tooltip="AMAZERAN.Character.Sheet.Combat.damageLong">{{localize "AMAZERAN.Character.Sheet.Combat.damage"}}</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        {{#each system.rangedWeapons as |weapon|}}
-        <tr data-item-id="{{weapon.itemId}}">
-          <td class="hand">
-            <button type="button" class="inline-control icon fa-solid fa-hand fa-flip-horizontal hand-toggle" data-action="toggleHand" data-slot="off"
-              aria-pressed="{{#if (or (eq weapon.hand "off") (eq weapon.hand "both"))}}true{{else}}false{{/if}}"
-              data-tooltip="AMAZERAN.Character.Sheet.Combat.offHand"></button>
-          </td>
-          <td class="hand">
-            <button type="button" class="inline-control icon fa-solid fa-hand hand-toggle" data-action="toggleHand" data-slot="main"
-              aria-pressed="{{#if (or (eq weapon.hand "main") (eq weapon.hand "both"))}}true{{else}}false{{/if}}"
-              data-tooltip="AMAZERAN.Character.Sheet.Combat.mainHand"></button>
-          </td>
-          <td>{{weapon.name}}
-            {{#unless weapon.skillFound}}
-            <i class="fa-solid fa-triangle-exclamation skill-missing" data-tooltip="{{localize "AMAZERAN.Character.Sheet.Combat.skillMissing" skill=weapon.skill}}"></i>
-            {{/unless}}</td>
-          <td>{{weapon.attack}}</td>
-          <td>{{weapon.drawTime}}</td>
-          <td>{{weapon.reach}}</td>
-          <td>{{weapon.damage.label}}</td>
-          <td class="controls">
-            <button type="button" class="inline-control icon fa-solid fa-pen" data-action="editItem"></button>
-            <button type="button" class="inline-control icon fa-solid fa-trash" data-action="deleteItem"></button>
-          </td>
-        </tr>
-        {{else}}
-        <tr class="empty">
-          <td colspan="8">{{localize "AMAZERAN.Character.Sheet.Combat.none"}}</td>
-        </tr>
-        {{/each}}
-      </tbody>
-    </table>
+        <div class="name empty">{{localize "AMAZERAN.Character.Sheet.Combat.emptyHand"}}</div>
+        {{/if}}
+      </div>
+      {{/each}}
+    </div>
   </fieldset>
 </section>

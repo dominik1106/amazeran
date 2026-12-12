@@ -1,5 +1,6 @@
 <div class="standard-form">
     {{formGroup fields.name value=document.name localize=true}}
+    {{formGroup systemFields.worn value=system.worn name="system.worn" localize=true}}
     <fieldset>
         <legend>{{localize "AMAZERAN.Armor.FIELDS.protection.label"}}</legend>
         {{#each systemFields.protection.fields as |field key|}}

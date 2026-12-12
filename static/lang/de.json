@@ -115,7 +115,8 @@
     "Armor": {
       "FIELDS": {
         "protection": { "label": "Rüstungsschutz (RS)" },
-        "encumbrance": { "label": "Belastung (BE)" }
+        "encumbrance": { "label": "Belastung (BE)" },
+        "worn": { "label": "Getragen" }
       }
     },
     "Skill": {
@@ -210,7 +211,8 @@
         "speed": "Geschwindigkeit",
         "initiative": "Initiative",
         "damageBonus": "Schadensbonus",
-        "endurance": "Durchhaltevermögen"
+        "endurance": "Durchhaltevermögen",
+        "encumbrance": "Belastung (BE)"
       },
       "Sheet": {
         "Tabs": {
@@ -218,6 +220,7 @@
           "skills": "Fertigkeiten",
           "supernatural": "Übernatürlich",
           "combat": "Kampf",
+          "equipment": "Ausrüstung",
           "inventory": "Inventar",
           "notes": "Notizen"
         },
@@ -267,7 +270,16 @@
           "drawTime": "LZ",
           "drawTimeLong": "Ladezeit",
           "none": "Keine Waffen.",
-          "skillMissing": "Fertigkeit „{skill}“ fehlt: PW 0"
+          "skillMissing": "Fertigkeit „{skill}“ fehlt: PW 0",
+          "armor": "Rüstung",
+          "equipped": "Geführte Waffen",
+          "bothHands": "Beidhändig",
+          "emptyHand": "Keine Waffe",
+          "noArmor": "Keine Rüstung.",
+          "encumbrance": "BE",
+          "encumbranceLong": "Belastung",
+          "armorTotal": "WS*",
+          "armorTotalHint": "Wundschwelle + RS der getragenen Rüstung"
         }
       }
     }

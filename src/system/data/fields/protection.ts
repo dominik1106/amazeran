@@ -3,7 +3,7 @@ import { HIT_ZONES, type HitZoneKey } from '../../config/hit-zones';
 const { NumberField, SchemaField } = foundry.data.fields;
 
 /** Allgemein first, then the zones in HIT_ZONES order. */
-const PROTECTION_KEYS: HitZoneKey[] = [
+export const PROTECTION_KEYS: HitZoneKey[] = [
   'general',
   ...(Object.keys(HIT_ZONES) as HitZoneKey[]).filter((key) => key !== 'general'),
 ];

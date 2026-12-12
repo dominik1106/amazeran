@@ -1,7 +1,7 @@
 import { makeProtectionField } from './fields/protection';
 import { PhysicalItemModel, physicalItemFields } from './physical-item';
 
-const { NumberField } = foundry.data.fields;
+const { BooleanField, NumberField } = foundry.data.fields;
 
 const defineSchema = () => ({
   ...physicalItemFields(),
@@ -14,6 +14,8 @@ const defineSchema = () => ({
     initial: 0,
     min: 0,
   }),
+  /** Only worn armor counts towards the character's RS. */
+  worn: new BooleanField({ required: true, initial: false }),
 });
 
 export type ArmorSchema = ReturnType<typeof defineSchema>;

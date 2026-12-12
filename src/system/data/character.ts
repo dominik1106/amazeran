@@ -52,8 +52,8 @@ type DerivedWeaponBase = {
   hand: HandSlot | 'both' | null;
 };
 
-type DerivedMeleeWeapon = DerivedWeaponBase & { defense: number };
-type DerivedRangedWeapon = DerivedWeaponBase & { drawTime: number };
+export type DerivedMeleeWeapon = DerivedWeaponBase & { defense: number };
+export type DerivedRangedWeapon = DerivedWeaponBase & { drawTime: number };
 
 export type HandSlot = 'main' | 'off';
 
@@ -74,17 +74,6 @@ const deriveDamage = (
 
 type ZoneWoundThreshold = { ws: number; rs: number; total: number };
 
-/** Placeholder armor per zone until armor items exist. TODO: sum the RS of worn armor instead. */
-const DUMMY_RS: Record<HitZoneKey, number> = {
-  head: 1,
-  chest: 3,
-  belly: 2,
-  swordArm: 1,
-  shieldArm: 2,
-  legs: 1,
-  general: 2,
-};
-
 type CharacterDerivedData = {
   derived: {
     woundThreshold: number;
@@ -93,6 +82,8 @@ type CharacterDerivedData = {
     initiative: number;
     damageBonus: number;
     endurance: number;
+    /** BE: the sum over all worn armor. */
+    encumbrance: number;
   };
   hp: CharacterInitialized['hp'] & {
     bloodied: boolean;
@@ -153,6 +144,8 @@ export class CharacterDataModel extends foundry.abstract.TypeDataModel<
 
     const { attributes } = this;
 
+    const wornArmor = this.parent.itemTypes.armor.filter((armor) => armor.system.worn);
+
     this.derived = {
       woundThreshold: 4 + Math.floor(attributes.KO / 4),
       magicResistance: 4 + Math.floor(attributes.MU / 4),
@@ -160,14 +153,16 @@ export class CharacterDataModel extends foundry.abstract.TypeDataModel<
       initiative: attributes.IN,
       damageBonus: Math.floor(attributes.KK / 4),
       endurance: attributes.KO,
+      encumbrance: wornArmor.reduce((sum, armor) => sum + armor.system.encumbrance, 0),
     };
 
     this.hp.bloodied = this.hp.value <= Math.floor(this.hp.max / 2);
 
+    // RS per zone: the sum over all worn armor.
     const ws = this.derived.woundThreshold;
     this.woundThresholds = Object.fromEntries(
       (Object.keys(HIT_ZONES) as HitZoneKey[]).map((zone) => {
-        const rs = DUMMY_RS[zone];
+        const rs = wornArmor.reduce((sum, armor) => sum + armor.system.protection[zone], 0);
         return [zone, { ws, rs, total: ws + rs }];
       }),
     ) as Record<HitZoneKey, ZoneWoundThreshold>;

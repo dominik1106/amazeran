@@ -7,6 +7,12 @@
     gap: var(--spacer-16);
   }
 
+  /* Tabs fill the rest of the window and scroll; min-height: 0 lets the flex child shrink below its content. */
+  .tab {
+    flex: 1;
+    min-height: 0;
+  }
+
   .sheet-header {
     display: flex;
     /* align-items: center; */
@@ -172,6 +178,94 @@
   }
 
   /* Talents whose skill is missing: name, then the skill it asks for (muted). */
+  /* Equipped weapons in the combat tab: NW and HW side by side, a two-handed weapon across both. */
+  .equipped-weapons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .weapon-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+
+    &.both {
+      grid-column: 1 / -1;
+    }
+
+    .slot {
+      font-size: var(--font-size-12);
+      color: var(--color-text-subtle);
+    }
+
+    .name {
+      font-weight: bold;
+
+      &.empty {
+        font-weight: normal;
+        color: var(--color-text-subtle);
+      }
+    }
+
+    .skill-missing {
+      color: var(--color-level-warning);
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .stat .label {
+      color: var(--color-text-subtle);
+    }
+
+    .stat .value {
+      font-weight: bold;
+    }
+  }
+
+  .armor {
+    .worn,
+    .value {
+      width: 1%;
+      text-align: center;
+    }
+
+    /* Armor that is taken off doesn't count; dim its values. */
+    tr.not-worn td:not(.worn, .controls) {
+      color: var(--color-text-subtle);
+    }
+
+    tfoot td {
+      font-weight: bold;
+    }
+
+    tr.empty td {
+      text-align: center;
+      color: var(--color-text-subtle);
+    }
+  }
+
+  /* Same look as .hand-toggle: taken off = muted outline, worn = solid and highlighted. */
+  .worn-toggle {
+    display: inline-flex;
+    --button-text-color: var(--color-text-subtle);
+
+    &[aria-pressed='false'] {
+      --fa-style: 400;
+    }
+
+    &[aria-pressed='true'] {
+      --button-text-color: var(--color-warm-2);
+    }
+  }
+
   .orphaned-talents li {
     display: flex;
     align-items: center;

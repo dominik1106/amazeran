@@ -4,7 +4,7 @@
   "version": "0.0.1",
   "type": "module",
   "scripts": {
-    "start:foundry": "node ../foundryServer/main.js --dataPath=../foundryData",
+    "start:foundry": "node ../foundryServer/main.js --dataPath=../foundryData --world=test",
     "build": "vite build",
     "format": "prettier src/ --write"
   },
