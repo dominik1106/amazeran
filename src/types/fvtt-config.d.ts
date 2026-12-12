@@ -1,10 +1,10 @@
-import type { CharacterDataModel } from '../system/data/character';
-import type { MeleeWeaponDataModel } from '../system/data/melee-weapon';
-import type { ArmorDataModel } from '../system/data/armor';
-import type { RangedWeaponDataModel } from '../system/data/ranged-weapon';
-import type { MiscItemModel } from '../system/data/misc-item';
-import type { SkillDataModel } from '../system/data/skill';
-import type { TalentDataModel } from '../system/data/talent';
+import type { CharacterDataModel } from '../actors/character/character.data';
+import type { MeleeWeaponDataModel } from '../items/melee-weapon/melee-weapon.data';
+import type { ArmorDataModel } from '../items/armor/armor.data';
+import type { RangedWeaponDataModel } from '../items/ranged-weapon/ranged-weapon.data';
+import type { MiscItemModel } from '../items/misc/misc.data';
+import type { SkillDataModel } from '../items/skill/skill.data';
+import type { TalentDataModel } from '../items/talent/talent.data';
 
 declare module 'fvtt-types/configuration' {
   // Everything that rolls or renders runs after `ready`, so treat game globals as initialized.

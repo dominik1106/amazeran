@@ -1,18 +1,18 @@
-import { CharacterDataModel } from './system/data/character';
-import { CharacterSheet } from './system/sheets/character';
-import { SkillDataModel } from './system/data/skill';
-import { SkillSheet } from './system/sheets/skill';
-import { TalentDataModel } from './system/data/talent';
-import { TalentSheet } from './system/sheets/talent';
-import { MiscItemModel } from './system/data/misc-item';
-import { MiscItemSheet } from './system/sheets/misc-item';
-import { MeleeWeaponDataModel } from './system/data/melee-weapon';
-import { MeleeWeaponSheet } from './system/sheets/melee-weapon';
-import { RangedWeaponDataModel } from './system/data/ranged-weapon';
-import { RangedWeaponSheet } from './system/sheets/ranged-weapon';
-import { ArmorDataModel } from './system/data/armor';
-import { ArmorSheet } from './system/sheets/armor';
-import { ITEM_ICONS } from './system/config/item-types';
+import { CharacterDataModel } from './actors/character/character.data';
+import { CharacterSheet } from './actors/character/character.sheet';
+import { SkillDataModel } from './items/skill/skill.data';
+import { SkillSheet } from './items/skill/skill.sheet';
+import { TalentDataModel } from './items/talent/talent.data';
+import { TalentSheet } from './items/talent/talent.sheet';
+import { MiscItemModel } from './items/misc/misc.data';
+import { MiscItemSheet } from './items/misc/misc.sheet';
+import { MeleeWeaponDataModel } from './items/melee-weapon/melee-weapon.data';
+import { MeleeWeaponSheet } from './items/melee-weapon/melee-weapon.sheet';
+import { RangedWeaponDataModel } from './items/ranged-weapon/ranged-weapon.data';
+import { RangedWeaponSheet } from './items/ranged-weapon/ranged-weapon.sheet';
+import { ArmorDataModel } from './items/armor/armor.data';
+import { ArmorSheet } from './items/armor/armor.sheet';
+import { ITEM_ICONS } from './config/item-types.config';
 
 Hooks.once('init', () => {
   console.log('Amazeran | Hello, world!');
